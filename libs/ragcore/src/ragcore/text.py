@@ -8,7 +8,9 @@ import re
 import unicodedata
 
 # Arabic diacritics (tashkeel) and tatweel are noise for lexical matching.
+# Identifie les signes diacritiques arabes et le tatweel à retirer.
 _ARABIC_DIACRITICS = re.compile(r"[ؐ-ًؚ-ٰٟۖ-ۭـ]")
+# Définit les variantes de lettres arabes à harmoniser.
 _ARABIC_LETTER_MAP = str.maketrans(
     {
         "أ": "ا",
@@ -21,11 +23,13 @@ _ARABIC_LETTER_MAP = str.maketrans(
         "ئ": "ي",
     }
 )
+# Définit l'expression régulière utilisée pour extraire les tokens.
 _TOKEN_RE = re.compile(r"\w+", re.UNICODE)
 
 # Very common words in our three languages. Removing them keeps sparse vectors
 # focused on content words. Kept short on purpose: BM25 IDF already down-weights
 # frequent terms, this list only removes the worst offenders.
+# Regroupe les mots fréquents à exclure de la recherche lexicale.
 STOPWORDS: frozenset[str] = frozenset(
     {
         # fr
@@ -43,6 +47,7 @@ STOPWORDS: frozenset[str] = frozenset(
 )  # fmt: skip
 
 
+# Vérifie si les traitements spécifiques à l'arabe sont activés.
 def arabic_normalization_enabled() -> bool:
     """ARABIC_NORMALIZE=0 turns the Arabic-specific steps off (evaluation, experiment 5).
 
@@ -52,6 +57,7 @@ def arabic_normalization_enabled() -> bool:
     return os.environ.get("ARABIC_NORMALIZE", "1").strip().lower() not in {"0", "false", "no", "off"}
 
 
+# Normalise le texte avant son utilisation dans la recherche.
 def normalize(text: str) -> str:
     """Lowercase, strip Latin accents and Arabic diacritics, unify Arabic letter variants."""
     text = unicodedata.normalize("NFKC", text).lower()
@@ -63,11 +69,13 @@ def normalize(text: str) -> str:
     return unicodedata.normalize("NFC", without_marks)
 
 
+# Transforme le texte normalisé en une liste de tokens utiles.
 def tokenize(text: str) -> list[str]:
     """Return normalised content tokens (stopwords and 1-char tokens removed)."""
     return [tok for tok in _TOKEN_RE.findall(normalize(text)) if _keep(tok)]
 
 
+# Filtre les tokens trop courts et les mots présents dans STOPWORDS.
 def _keep(tok: str) -> bool:
     # Numbers of 2+ digits (article numbers, years) matter in regulations: keep them.
     if len(tok) < 2:
