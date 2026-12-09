@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+.next/
+
+# Environnement et secrets
+.env
+*.env.local
+deploy/compose/config/api_keys.json
+
+# Données locales
+data/
+*.sqlite
+eval/results/*.raw.json
+
+# Configuration locale d'outils
+CLAUDE.md
+.claude/
+
+# Éditeurs / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+
+# Copie de .env faite par eval/run_experiments.sh
+*.avant-experiences
+
+# Corpus : documents publics, versionnés volontairement (voir corpus/README.md)
