@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ragcore"
+version = "0.1.0"
+description = "Contrats partagés du RAG souverain : identifiants, payload Qdrant, encodeur BM25, normalisation du texte."
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7,<3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
