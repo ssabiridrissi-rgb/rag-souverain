@@ -1,0 +1,132 @@
+# Intégration continue : à chaque pull request et à chaque push sur main, GitHub vérifie
+# tout le projet (lint, tests, Compose), puis construit les 4 images Docker.
+# Sur main seulement, les images sont publiées sur GHCR, le registre d'images de GitHub.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Par défaut, le workflow ne peut que lire le dépôt (principe du moindre privilège).
+permissions:
+  contents: read
+
+# Un nouveau push annule l'exécution en cours sur la même branche : on ne teste que la dernière version.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # 1. Services Python : un job par dossier (matrice), lancés en parallèle.
+  test:
+    name: test (${{ matrix.path }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - path: libs/ragcore
+            install: pip install -e . pytest==9.2.0
+          - path: services/ingestion-worker
+            install: pip install -r requirements-dev.txt
+          - path: services/api
+            install: pip install -r requirements-dev.txt
+    defaults:
+      run:
+        working-directory: ${{ matrix.path }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: ${{ matrix.install }}
+      # ruff : vérifie le style et les erreurs courantes, et que le code est bien formaté.
+      - name: Lint
+        run: |
+          pip install ruff==0.17.5
+          ruff check .
+          ruff format --check .
+      - name: Tests
+        run: pytest -q
+
+  # 2. Interface React : typage TypeScript, tests (vitest) et build de production.
+  ui:
+    name: test (services/ui)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: services/ui/package-lock.json
+      # --ignore-scripts : aucun script d'installation des paquets npm ne s'exécute (sécurité).
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  # 3. Vérifie que docker-compose.yml est valide, avec le modèle de configuration .env.example.
+  compose:
+    name: validate docker compose
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker compose config
+        working-directory: deploy/compose
+        run: |
+          cp ../../.env.example .env
+          docker compose config -q
+
+  # 4. Construit les 4 images, seulement si les trois jobs précédents ont réussi (needs).
+  build:
+    name: build image (${{ matrix.service }})
+    needs: [test, ui, compose]
+    runs-on: ubuntu-latest
+    # Ce job a en plus le droit d'écrire dans GHCR, pour y publier les images.
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - {service: ingestion-worker, context: ., file: services/ingestion-worker/Dockerfile}
+          - {service: api, context: ., file: services/api/Dockerfile}
+          - {service: ui, context: ., file: services/ui/Dockerfile}
+          # MinIO ne publie plus d'images : on construit la nôtre depuis les sources officielles.
+          - {service: minio, context: deploy/compose/minio, file: deploy/compose/minio/Dockerfile}
+    steps:
+      - uses: actions/checkout@v4
+      # Nom de l'image : ghcr.io/<propriétaire du dépôt en minuscules>/rag-souverain-<service>.
+      - name: Image name (lowercase owner)
+        id: meta
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/rag-souverain-${{ matrix.service }}" >> "$GITHUB_OUTPUT"
+      # Deux architectures : amd64 pour les serveurs classiques, arm64 pour Minikube sur un Mac M1.
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: Log in to GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # Deux étiquettes : le numéro du commit (version précise) et latest (la plus récente).
+      - name: Build (and push on main)
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.file }}
+          platforms: linux/amd64,linux/arm64
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          tags: |
+            ${{ steps.meta.outputs.image }}:${{ github.sha }}
+            ${{ steps.meta.outputs.image }}:latest
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
