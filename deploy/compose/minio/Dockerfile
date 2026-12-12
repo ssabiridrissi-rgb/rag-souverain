@@ -32,6 +32,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
  && rm -rf /var/lib/apt/lists/*
 # Seuls les deux binaires compilés sont repris de l'étape 1.
 COPY --from=build /out/minio /out/mc /usr/bin/
+# Sécurité : MinIO ne tourne pas en root. On crée un utilisateur dédié (uid 10001),
+# propriétaire du dossier /data où MinIO range les fichiers.
+RUN useradd --create-home --uid 10001 minio && mkdir -p /data && chown minio:minio /data
+USER minio
 # 9000 : API S3, 9001 : console web.
 EXPOSE 9000 9001
 ENTRYPOINT ["minio"]
