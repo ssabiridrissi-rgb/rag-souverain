@@ -3,7 +3,8 @@
 FROM --platform=$BUILDPLATFORM node:22-alpine AS build
 WORKDIR /app
 COPY services/ui/package.json services/ui/package-lock.json ./
-RUN npm ci
+# --ignore-scripts : aucun script d'installation des paquets npm ne s'exécute pendant le build
+RUN npm ci --ignore-scripts
 COPY services/ui/ ./
 RUN npm run build
 

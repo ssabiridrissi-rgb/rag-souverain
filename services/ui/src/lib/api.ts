@@ -35,8 +35,14 @@ function headers(apiKey: string): HeadersInit {
  * (API arrêtée). On renvoie null au lieu de lever une erreur pour décider du mode démo.
  */
 async function call(path: string, init: RequestInit): Promise<Response | null> {
+  // Sécurité : l'URL finale doit rester sur notre propre site et sous /api/. Un nom de
+  // fichier piégé (ex. "../../autre-site") ne peut donc pas envoyer la requête ailleurs.
+  const url = new URL(`${BASE}${path}`, window.location.origin);
+  if (url.origin !== window.location.origin || !url.pathname.startsWith(`${BASE}/`)) {
+    throw new ApiError(400);
+  }
   try {
-    return await fetch(`${BASE}${path}`, init);
+    return await fetch(url, init);
   } catch {
     return null; // erreur réseau : l'API ne tourne pas
   }
@@ -88,6 +94,9 @@ export async function uploadDocument(file: File, collection: string, apiKey: str
 
 /** Supprime un document (DELETE /api/documents/<collection>/<fichier>). Renvoie le mode utilisé. */
 export async function deleteDocument(collection: string, source: string, apiKey: string): Promise<Mode> {
+  // On vérifie les deux morceaux avant de construire l'URL : une collection en minuscules
+  // (ex. "sante") et un nom de fichier sans "/" ni "\" et qui ne commence pas par un point.
+  if (!SAFE_COLLECTION.test(collection) || !SAFE_FILENAME.test(source)) throw new ApiError(400);
   // encodeURIComponent protège les espaces et caractères spéciaux du nom de fichier dans l'URL.
   const path = `/documents/${encodeURIComponent(collection)}/${encodeURIComponent(source)}`;
   const response = await call(path, { method: "DELETE", headers: headers(apiKey) });
@@ -95,6 +104,11 @@ export async function deleteDocument(collection: string, source: string, apiKey:
   if (!response.ok) throw new ApiError(response.status);
   return "live";
 }
+
+/** Nom de collection valide, comme dans le contrat MinIO (premier dossier de la clé). */
+const SAFE_COLLECTION = /^[a-z0-9][a-z0-9_-]{0,62}$/;
+/** Nom de fichier valide : pas de dossier, pas de "..", pas de fichier caché. */
+const SAFE_FILENAME = /^[^/\\.][^/\\]{0,254}$/;
 
 /** Extensions acceptées, comme côté API et worker (le "i" ignore les majuscules : ".PDF" passe). */
 export const SUPPORTED = /\.(pdf|docx|txt)$/i;
