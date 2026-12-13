@@ -175,7 +175,7 @@ Une branche ne touche qu'à sa tâche : pas de modification « au passage » dan
 
 ## 7. Conventions
 
-- Code, noms de variables et docstrings en anglais ; README et docs en français.
+- Code et noms de variables en anglais ; commentaires et docstrings en français ; README et docs en français.
 - Type hints partout, fonctions courtes, logs structurés (`logging`, niveau via `LOG_LEVEL`).
 - Aucun secret commité : uniquement `.env.example`. `.env` est dans `.gitignore`.
 - Commits : Conventional Commits (`feat(worker): ...`, `fix(api): ...`, `chore(deploy): ...`).
