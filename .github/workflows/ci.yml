@@ -3,6 +3,7 @@
 # Sur main seulement, les images sont publiées sur GHCR, le registre d'images de GitHub.
 name: CI
 
+# Déclencheurs : un push sur main (après une fusion) ou toute pull request.
 on:
   push:
     branches: [main]
@@ -23,20 +24,25 @@ jobs:
     name: test (${{ matrix.path }})
     runs-on: ubuntu-latest
     strategy:
+      # fail-fast: false : si un service échoue, les autres vont quand même au bout (on voit tout).
       fail-fast: false
       matrix:
         include:
+          # ragcore n'a pas de requirements : on l'installe lui-même (-e = mode éditable) + pytest.
           - path: libs/ragcore
             install: pip install -e . pytest==9.2.0
           - path: services/ingestion-worker
             install: pip install -r requirements-dev.txt
           - path: services/api
             install: pip install -r requirements-dev.txt
+    # Toutes les commandes "run" s'exécutent dans le dossier du service.
     defaults:
       run:
         working-directory: ${{ matrix.path }}
     steps:
+      # Récupère le code du dépôt dans la machine virtuelle.
       - uses: actions/checkout@v6
+      # Installe Python 3.11 (même version que les images Docker) ; cache pip pour aller plus vite.
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
@@ -49,6 +55,7 @@ jobs:
           pip install --only-binary :all: ruff==0.17.5
           ruff check .
           ruff format --check .
+      # Aucun service réel requis : Ollama et MinIO sont simulés, Qdrant tourne en mémoire.
       - name: Tests
         run: pytest -q
 
@@ -67,7 +74,9 @@ jobs:
           cache: npm
           cache-dependency-path: services/ui/package-lock.json
       # --ignore-scripts : aucun script d'installation des paquets npm ne s'exécute (sécurité).
+      # npm ci : installe exactement les versions de package-lock.json.
       - run: npm ci --ignore-scripts
+      # Scripts définis dans services/ui/package.json.
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
@@ -78,6 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      # config -q : n'affiche rien, échoue seulement si le fichier est invalide.
       - name: docker compose config
         working-directory: deploy/compose
         run: |
@@ -111,6 +121,7 @@ jobs:
       # Actions externes épinglées sur un commit précis (et non un tag qui peut être déplacé).
       - uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3.7.0
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+      # Connexion à GHCR avec le jeton fourni automatiquement par GitHub ; uniquement sur main.
       - name: Log in to GHCR
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
@@ -129,5 +140,6 @@ jobs:
           tags: |
             ${{ steps.meta.outputs.image }}:${{ github.sha }}
             ${{ steps.meta.outputs.image }}:latest
+          # Cache des couches Docker dans GitHub Actions : une étape inchangée n'est pas reconstruite.
           cache-from: type=gha,scope=${{ matrix.service }}
           cache-to: type=gha,mode=max,scope=${{ matrix.service }}
