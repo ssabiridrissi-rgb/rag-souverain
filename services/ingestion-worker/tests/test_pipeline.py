@@ -10,25 +10,34 @@ import json
 
 # fakeredis : un faux Redis en mémoire.
 import fakeredis
+
 # httpx : pour fabriquer de fausses réponses HTTP.
 import httpx
+
 # pytest : le framework de tests.
 import pytest
+
 # respx : intercepte les requêtes HTTP de httpx (on simule Ollama sans le lancer).
 import respx
+
 # Classes Qdrant (pour faire une recherche dans un test).
 from qdrant_client import models
 
 # Depuis ragcore : noms des vecteurs, calcul du doc_id, vecteur sparse d'une question.
 from ragcore import DENSE_VECTOR, SPARSE_VECTOR, doc_id_from_key, encode_query
+
 # Faux stockage et fabrication de fichiers de test.
 from tests.conftest import MemoryStore, make_docx, make_pdf
+
 # Le vrai embedder Ollama et son erreur.
 from worker.embeddings import EmbeddingError, OllamaEmbedder
+
 # Les événements MinIO.
 from worker.events import Action, ObjectEvent
+
 # Le traitement d'un message Redis (dans main.py).
 from worker.main import process_message
+
 # Le pipeline (ce qu'on teste) et ses résultats possibles.
 from worker.pipeline import IngestionPipeline, Outcome
 
@@ -52,9 +61,9 @@ def _pdf() -> bytes:
             "Article 1. Inscription. L'inscription administrative est obligatoire chaque année.",
             # page 2 : le rattrapage.
             "Article 7. Rattrapage. L'étudiant ajourné peut passer la session de rattrapage en juillet.",
-        # Fin de la liste des pages.
+            # Fin de la liste des pages.
         ]
-    # Fin de make_pdf.
+        # Fin de make_pdf.
     )
 
 
@@ -134,7 +143,7 @@ def test_remove_event_deletes_points(indexer, embedder):
     "key",
     # fichier sans dossier (pas de collection), collection en majuscules, image.
     ["racine.pdf", "Majuscule/doc.pdf", "reglement/image.png"],
-# Fin des paramètres.
+    # Fin des paramètres.
 )
 # Test : les clés invalides sont ignorées.
 def test_invalid_keys_are_skipped(indexer, embedder, key):
@@ -200,7 +209,7 @@ def test_sparse_vectors_find_the_right_chunk(indexer, embedder):
         limit=1,
         # avec ses métadonnées.
         with_payload=True,
-    # La liste des résultats.
+        # La liste des résultats.
     ).points
     # Le meilleur résultat est la page 2, celle qui parle du rattrapage.
     assert hits[0].payload["page"] == 2
@@ -248,10 +257,11 @@ def test_ollama_embedder_batches_and_checks_dimension():
         # ...avec une réponse calculée pour chaque requête :
         side_effect=lambda req: httpx.Response(
             # un vecteur [0.1, 0.2, 0.3] par texte reçu.
-            200, json={"embeddings": [[0.1, 0.2, 0.3]] * len(json.loads(req.content)["input"])}
-        # Fin de la réponse.
+            200,
+            json={"embeddings": [[0.1, 0.2, 0.3]] * len(json.loads(req.content)["input"])},
+            # Fin de la réponse.
         )
-    # Fin du faux Ollama.
+        # Fin du faux Ollama.
     )
     # Embedder qui attend des vecteurs de dimension 3, avec des lots de 2 textes.
     embedder = OllamaEmbedder("http://ollama:11434", "bge-m3", dim=3, batch_size=2)
@@ -278,7 +288,7 @@ def test_ollama_check_reports_missing_model():
     respx.get("http://ollama:11434/api/tags").mock(
         # ...(réponse fixe).
         return_value=httpx.Response(200, json={"models": [{"name": "qwen2.5:7b"}]})
-    # Fin du faux Ollama.
+        # Fin du faux Ollama.
     )
     # check() doit lever une erreur qui donne la commande pour installer bge-m3.
     with pytest.raises(EmbeddingError, match="ollama pull bge-m3"):

@@ -19,7 +19,8 @@ def test_doc_id_is_stable_sha256():
 
 def test_point_id_is_deterministic_uuid():
     doc = doc_id_from_key("a/b.pdf")
-    assert point_id(doc, 3) == point_id(doc, 3)
+    first, second = point_id(doc, 3), point_id(doc, 3)
+    assert first == second
     assert point_id(doc, 3) != point_id(doc, 4)
 
 

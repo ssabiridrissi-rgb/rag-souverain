@@ -1,0 +1,30 @@
+# Réglages non secrets partagés par le worker et l'API (mêmes clés que .env.example).
+# Les identifiants MinIO sont à part, dans le Secret rag-secrets (voir secrets.example.sh).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rag-config
+data:
+  # Les services se joignent par le nom de leur Service Kubernetes (minio, redis, qdrant, ollama).
+  MINIO_ENDPOINT: "minio:9000"
+  MINIO_BUCKET: "documents"
+  MINIO_SECURE: "false"
+  REDIS_URL: "redis://redis:6379/0"
+  REDIS_EVENTS_KEY: "minio_events"
+  QDRANT_URL: "http://qdrant:6333"
+  QDRANT_COLLECTION: "chunks"
+  OLLAMA_URL: "http://ollama:11434"
+  # Modèle d'embedding : le même pour le worker et l'API, sinon les vecteurs ne sont pas comparables.
+  EMBED_MODEL: "bge-m3"
+  EMBED_DIM: "1024"
+  # Dans le cluster, Ollama tourne sur CPU : un modèle plus petit garde des réponses assez rapides pour la démo.
+  LLM_MODEL: "qwen2.5:3b"
+  CHUNK_SIZE: "500"
+  CHUNK_OVERLAP: "75"
+  TOP_K: "5"
+  SCORE_THRESHOLD: "0.55"
+  RETRIEVAL_MODE: "hybrid"
+  ARABIC_NORMALIZE: "1"
+  # Fichier monté depuis le Secret rag-api-keys (voir apps.yaml).
+  API_KEYS_FILE: "/config/api_keys.json"
+  LOG_LEVEL: "INFO"

@@ -18,14 +18,19 @@ Object keys are URL-encoded in the record.
 
 # json : pour lire le texte JSON des notifications.
 import json
+
 # logging : pour écrire des messages dans les logs.
 import logging
+
 # dataclass : crée automatiquement une petite classe de données.
 from dataclasses import dataclass
+
 # StrEnum : une liste fixe de valeurs possibles, qui se comportent comme du texte.
 from enum import StrEnum
+
 # Any : "n'importe quel type" (le JSON reçu peut avoir plusieurs formes).
 from typing import Any
+
 # unquote_plus : décode un texte encodé pour les URL
 # (ex. "mon+rapport%20final.pdf" -> "mon rapport final.pdf").
 from urllib.parse import unquote_plus

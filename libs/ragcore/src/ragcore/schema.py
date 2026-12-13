@@ -1,4 +1,4 @@
-﻿"""Schéma des métadonnées associées aux fragments stockés dans Qdrant."""
+"""Schéma des métadonnées associées aux fragments stockés dans Qdrant."""
 
 from datetime import datetime
 
@@ -27,5 +27,3 @@ class ChunkPayload(BaseModel):
     text: str
     language: str = Field(description="fr, ar, en or unknown")
     ingested_at: datetime
-
-

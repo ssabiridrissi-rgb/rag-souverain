@@ -24,6 +24,7 @@ Design choices (to discuss in the report):
 
 # Module des expressions régulières (pour découper sur les fins de phrase).
 import re
+
 # dataclass : crée automatiquement une petite classe qui stocke des données.
 from dataclasses import dataclass
 

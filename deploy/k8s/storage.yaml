@@ -1,0 +1,43 @@
+# Un PersistentVolumeClaim par composant qui garde des données : elles survivent au redémarrage des pods.
+# La StorageClass par défaut de Minikube crée automatiquement les PersistentVolumes correspondants.
+# ReadWriteOnce : le volume n'est monté que sur un seul nœud à la fois (suffisant avec une réplique).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: minio-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: qdrant-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: redis-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+# Modèles Ollama (bge-m3 et qwen2.5:3b, environ 3 Go) : téléchargés une seule fois.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ollama-models
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 15Gi

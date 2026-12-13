@@ -13,36 +13,49 @@
 
 # logging : pour écrire des messages dans les logs.
 import logging
+
 # signal : pour réagir aux demandes d'arrêt (Ctrl+C, docker stop).
 import signal
+
 # sys : utilisé ici pour envoyer les logs sur la sortie standard.
 import sys
+
 # time : pour attendre entre deux tentatives de connexion.
 import time
+
 # Callable : le type "fonction".
 from collections.abc import Callable
+
 # Path : pour manipuler le fichier heartbeat.
 from pathlib import Path
+
 # TypeVar : type générique (retry renvoie le même type que la fonction qu'on lui donne).
 from typing import TypeVar
 
 # Client Redis (la file d'attente des événements).
 import redis
+
 # Client MinIO (le stockage des fichiers).
 from minio import Minio
+
 # Client Qdrant (la base vectorielle).
 from qdrant_client import QdrantClient
 
 # Les réglages du worker.
 from worker.config import Settings, get_settings
+
 # Le calcul des embeddings avec Ollama.
 from worker.embeddings import OllamaEmbedder
+
 # La lecture des notifications MinIO.
 from worker.events import parse_message
+
 # L'écriture dans Qdrant.
 from worker.indexer import QdrantIndexer
+
 # Le pipeline d'ingestion.
 from worker.pipeline import IngestionPipeline
+
 # L'accès aux fichiers dans MinIO.
 from worker.storage import MinioStore
 
@@ -108,8 +121,10 @@ def build(settings: Settings) -> tuple[redis.Redis, IngestionPipeline]:
     # TimeoutError au lieu de renvoyer simplement None.
     redis_client = redis.Redis.from_url(
         # Délai réseau = 5 + 10 = 15 s ; health_check_interval=30 : vérifie la connexion toutes les 30 s.
-        settings.redis_url, socket_timeout=BLPOP_TIMEOUT_S + 10, health_check_interval=30
-    # Fin de la création du client Redis.
+        settings.redis_url,
+        socket_timeout=BLPOP_TIMEOUT_S + 10,
+        health_check_interval=30,
+        # Fin de la création du client Redis.
     )
     # Attend que Redis réponde au "ping".
     retry("Redis", redis_client.ping)
@@ -124,7 +139,7 @@ def build(settings: Settings) -> tuple[redis.Redis, IngestionPipeline]:
         secret_key=settings.minio_secret_key,
         # et HTTPS ou non.
         secure=settings.minio_secure,
-    # Fin de la création du client MinIO.
+        # Fin de la création du client MinIO.
     )
     # On l'enveloppe dans MinioStore (l'interface utilisée par le pipeline).
     store = MinioStore(minio_client, settings.minio_bucket)
@@ -150,7 +165,7 @@ def build(settings: Settings) -> tuple[redis.Redis, IngestionPipeline]:
         batch_size=settings.embed_batch_size,
         # et le délai maximum d'une requête.
         timeout_s=settings.ollama_timeout_s,
-    # Fin de la création de l'embedder.
+        # Fin de la création de l'embedder.
     )
     # Ollama est plus lent à démarrer (chargement du modèle) : on lui laisse
     # jusqu'à 60 essais x 5 s = 5 minutes.
@@ -170,7 +185,7 @@ def build(settings: Settings) -> tuple[redis.Redis, IngestionPipeline]:
         chunk_overlap=settings.chunk_overlap,
         # et la taille maximum d'un fichier, convertie de Mo en octets.
         max_file_bytes=settings.max_file_mb * 1024 * 1024,
-    # Fin de la création du pipeline.
+        # Fin de la création du pipeline.
     )
     # On renvoie le client Redis et le pipeline, prêts à l'emploi.
     return redis_client, pipeline
@@ -179,8 +194,11 @@ def build(settings: Settings) -> tuple[redis.Redis, IngestionPipeline]:
 # Traite UN message lu dans Redis (un message peut contenir plusieurs événements).
 def process_message(
     # raw = le message brut ; pipeline ; client Redis ; failed_key = la liste des échecs.
-    raw: bytes, pipeline: IngestionPipeline, redis_client: redis.Redis, failed_key: str
-# La fonction ne renvoie rien.
+    raw: bytes,
+    pipeline: IngestionPipeline,
+    redis_client: redis.Redis,
+    failed_key: str,
+    # La fonction ne renvoie rien.
 ) -> None:
     # Pour chaque événement contenu dans le message...
     for event in parse_message(raw):
@@ -208,7 +226,7 @@ def run() -> None:
         format="%(asctime)s %(levelname)s %(name)s %(message)s",
         # affichés sur la sortie standard (visibles avec "docker logs").
         stream=sys.stdout,
-    # Fin de la configuration des logs.
+        # Fin de la configuration des logs.
     )
     # SIGTERM (envoyé par docker stop ou Kubernetes) -> on appelle _stop.
     signal.signal(signal.SIGTERM, _stop)

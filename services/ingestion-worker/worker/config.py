@@ -10,10 +10,12 @@
 
 # lru_cache : garde en mémoire le résultat d'une fonction pour ne pas le recalculer.
 from functools import lru_cache
+from pathlib import Path
 
 # Field : ajoute des règles à un réglage (ex. une valeur minimum) ;
 # model_validator : vérification qui porte sur plusieurs réglages à la fois.
 from pydantic import Field, model_validator
+
 # BaseSettings : classe qui remplit ses champs avec les variables d'environnement ;
 # SettingsConfigDict : les options de cette classe.
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -74,7 +76,8 @@ class Settings(BaseSettings):
     # Fichier "battement de cœur" : le worker le touche à chaque tour de boucle.
     # Le HEALTHCHECK du Dockerfile considère le worker en panne s'il n'a pas été
     # touché depuis plus de 60 secondes.
-    heartbeat_file: str = "/tmp/worker-heartbeat"
+    # Rangé dans le dossier personnel de l'utilisateur du conteneur (pas dans /tmp, accessible à tous).
+    heartbeat_file: str = str(Path.home() / ".worker-heartbeat")
     # Niveau de détail des logs (DEBUG, INFO, WARNING, ERROR).
     log_level: str = "INFO"
 

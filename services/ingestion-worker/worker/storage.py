@@ -10,6 +10,7 @@
 
 # Iterator : type d'un objet qu'on parcourt élément par élément (avec un for).
 from collections.abc import Iterator
+
 # Protocol : permet de décrire une interface (les méthodes qu'un objet doit avoir).
 from typing import Protocol
 

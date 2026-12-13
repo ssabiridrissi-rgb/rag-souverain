@@ -9,17 +9,22 @@
 
 # hashlib : calcul d'empreintes (SHA-256), utilisé pour fabriquer de faux vecteurs.
 import hashlib
+
 # io : fichier en mémoire (pour enregistrer un DOCX sans toucher au disque).
 import io
+
 # Iterator : type d'un objet qu'on parcourt élément par élément.
 from collections.abc import Iterator
 
 # docx : pour créer des fichiers Word de test.
 import docx
+
 # pymupdf : pour créer des PDF de test.
 import pymupdf
+
 # pytest : le framework de tests.
 import pytest
+
 # Client Qdrant ; avec ":memory:" il fonctionne entièrement en mémoire, sans serveur.
 from qdrant_client import QdrantClient
 

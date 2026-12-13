@@ -33,7 +33,7 @@ _FR = frozenset(
     "le la les des du de et est une un pour dans par sur au aux que qui ne pas avec "
     # Suite de la liste (les deux chaînes sont collées automatiquement par Python).
     "sont être cette ces son sa ses il elle doit selon article".split()
-# Fin de la liste des mots français.
+    # Fin de la liste des mots français.
 )
 # Même principe pour l'anglais : mots outils très fréquents.
 _EN = frozenset(
@@ -41,7 +41,7 @@ _EN = frozenset(
     "the and of to in is are for on with that this be by as at from shall must "
     # Suite de la liste des mots anglais.
     "an or which not it article".split()
-# Fin de la liste des mots anglais.
+    # Fin de la liste des mots anglais.
 )
 
 

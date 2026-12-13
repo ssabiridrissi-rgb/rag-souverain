@@ -20,7 +20,7 @@ def test_access_format_put():
     raw = json.dumps(
         # Une liste qui contient un "Event" avec un record de création.
         [{"Event": [_record("s3:ObjectCreated:Put", "reglement/r%C3%A8glement+2026.pdf")], "EventTime": "x"}]
-    # Fin du message.
+        # Fin du message.
     )
     # On lit le message.
     events = parse_message(raw)

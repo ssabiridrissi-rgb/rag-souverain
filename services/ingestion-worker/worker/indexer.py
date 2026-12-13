@@ -72,16 +72,16 @@ class QdrantIndexer:
                     # size = dimension du modèle ; COSINE = similarité cosinus
                     # (mesure à quel point deux textes ont le même sens).
                     DENSE_VECTOR: models.VectorParams(size=self.dense_dim, distance=models.Distance.COSINE)
-                # Fin de la configuration du vecteur dense.
+                    # Fin de la configuration du vecteur dense.
                 },
                 # Configuration du vecteur sparse (mots-clés).
                 sparse_vectors_config={
                     # Modificateur IDF : Qdrant donne plus de poids aux mots rares
                     # qu'aux mots fréquents -> comportement proche de BM25.
                     SPARSE_VECTOR: models.SparseVectorParams(modifier=models.Modifier.IDF)
-                # Fin de la configuration du vecteur sparse.
+                    # Fin de la configuration du vecteur sparse.
                 },
-            # Fin de l'appel create_collection.
+                # Fin de l'appel create_collection.
             )
         # Cas 2 : la collection existe déjà.
         else:
@@ -99,7 +99,7 @@ class QdrantIndexer:
                 field_name=field,
                 # KEYWORD = index pour une recherche par valeur exacte (texte).
                 field_schema=models.PayloadSchemaType.KEYWORD,
-            # Fin de l'appel create_payload_index.
+                # Fin de l'appel create_payload_index.
             )
 
     # Vérifie que la dimension des vecteurs correspond au modèle utilisé.
@@ -122,7 +122,7 @@ class QdrantIndexer:
                 f"Collection '{self.collection}' has dense size {current}, expected {self.dense_dim}. "
                 # Suite du message : explique qu'il faut recréer la collection.
                 "Changing the embedding model requires re-creating the collection."
-            # Fin du RuntimeError.
+                # Fin du RuntimeError.
             )
 
     # Supprime de Qdrant tous les chunks associés à un document.
@@ -137,7 +137,7 @@ class QdrantIndexer:
             points_selector=models.FilterSelector(filter=_doc_filter(doc_id)),
             # wait=True : on attend que Qdrant ait vraiment fini avant de continuer.
             wait=True,
-        # Fin de l'appel delete.
+            # Fin de l'appel delete.
         )
 
     # Insère ou met à jour les chunks avec leurs vecteurs et métadonnées.
@@ -152,8 +152,8 @@ class QdrantIndexer:
         dense: list[list[float]],
         # Liste des vecteurs sparse, un par chunk.
         sparse: list[SparseVector],
-    # Les 3 listes ont la même longueur : l'élément n°i correspond au même chunk.
-    # La fonction ne renvoie rien (None).
+        # Les 3 listes ont la même longueur : l'élément n°i correspond au même chunk.
+        # La fonction ne renvoie rien (None).
     ) -> None:
         # Liste vide qui va recevoir les points Qdrant prêts à être envoyés.
         points = []
@@ -168,8 +168,9 @@ class QdrantIndexer:
                 # On le convertit au format attendu par Qdrant et on l'ajoute.
                 vector[SPARSE_VECTOR] = models.SparseVector(
                     # indices = numéros des mots ; values = poids de ces mots.
-                    indices=sparse_vec.indices, values=sparse_vec.values
-                # Fin de la création du SparseVector.
+                    indices=sparse_vec.indices,
+                    values=sparse_vec.values,
+                    # Fin de la création du SparseVector.
                 )
             # On ajoute le point complet à la liste.
             points.append(
@@ -182,9 +183,9 @@ class QdrantIndexer:
                     vector=vector,
                     # Les métadonnées converties en dict JSON simple pour Qdrant.
                     payload=payload.model_dump(mode="json"),
-                # Fin du PointStruct.
+                    # Fin du PointStruct.
                 )
-            # Fin du append.
+                # Fin du append.
             )
         # On envoie les points par lots de UPSERT_BATCH (64).
         # Ex. 150 points -> start = 0, 64, 128 -> lots [0:64], [64:128], [128:150].
@@ -193,8 +194,10 @@ class QdrantIndexer:
             self.client.upsert(
                 # Collection cible ; points[start : start + 64] = le lot courant ;
                 # wait=True = on attend la confirmation de Qdrant.
-                collection_name=self.collection, points=points[start : start + UPSERT_BATCH], wait=True
-            # Fin de l'appel upsert.
+                collection_name=self.collection,
+                points=points[start : start + UPSERT_BATCH],
+                wait=True,
+                # Fin de l'appel upsert.
             )
 
     # Retourne le nombre de chunks indexés pour un document.
@@ -227,7 +230,7 @@ class QdrantIndexer:
                 with_payload=["doc_id"],
                 # On ne récupère pas les vecteurs (inutiles ici, et lourds).
                 with_vectors=False,
-            # Fin de l'appel scroll.
+                # Fin de l'appel scroll.
             )
             # Ajoute au set le doc_id de chaque point (si le point a un payload).
             doc_ids.update(p.payload["doc_id"] for p in points if p.payload)

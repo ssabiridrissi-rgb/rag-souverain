@@ -5,10 +5,13 @@ import pytest
 
 # Fonctions qui fabriquent des PDF et DOCX de test.
 from tests.conftest import make_docx, make_pdf
+
 # Découpage en chunks (ce qu'on teste).
 from worker.chunking import chunk_pages, chunk_text
+
 # Extraction du texte (ce qu'on teste).
 from worker.extract import PageText, UnsupportedFormatError, clean_text, extract, is_supported
+
 # Détection de la langue (ce qu'on teste).
 from worker.language import detect_language
 
