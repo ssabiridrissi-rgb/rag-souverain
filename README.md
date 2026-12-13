@@ -185,6 +185,21 @@ Installer les dépendances à partir des fichiers de configuration présents dan
 
 Les noms doivent être confirmés dans les fichiers de configuration réels. Ne jamais publier de mots de passe, clés ou fichiers contenant des secrets.
 
+## Évaluation
+
+Le dossier [`eval/`](./eval/) contient le jeu de 60 questions, les scripts de calibration et d'évaluation,
+ainsi que les résultats des expériences. Les scripts utilisent la pile Docker locale et la clé API
+configurée pour le développement.
+
+```bash
+python3 eval/calibrate_threshold.py
+python3 eval/run_eval.py --key dev-admin-key --label hybride-1000
+```
+
+L'évaluation mesure le taux de réponse, le rappel des bonnes sources, la fidélité jugée par le LLM local,
+les refus corrects et la latence. Voir [`eval/README.md`](./eval/README.md) pour le protocole détaillé
+et les commandes des expériences.
+
 ## Sécurité et confidentialité
 
 - Exécution locale des modèles avec Ollama.
