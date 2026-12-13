@@ -210,33 +210,3 @@ et les commandes des expériences.
 
 La confidentialité dépend également de la configuration réseau, des permissions et de l'infrastructure utilisée.
 
-## Équipe
-
-| Pôle | Responsabilités |
-|---|---|
-| Data Engineering | Extraction, préparation, normalisation, chunking, embeddings et indexation |
-| Backend Engineering | Services applicatifs et intégration |
-| DevOps Engineering | Infrastructure, conteneurisation et déploiement |
-
-## Roadmap
-
-- [x] Préparation initiale du dépôt et du corpus documentaire
-- [x] Schémas et fonctions de base du RAG Core
-- [x] Normalisation des textes et BM25
-- [x] Extraction PDF et chunking
-- [x] Détection linguistique et composants embeddings
-- [ ] Finalisation et validation de l'indexation Qdrant
-- [ ] Finalisation et validation du stockage documentaire
-- [ ] Intégration complète du pipeline
-- [ ] Tests et évaluation
-
-## Licence
-
-Licence à définir.
-
----
-
-<div align="center">
-**RAG SOUVERAIN**
-*Private Documents. Intelligent Retrieval. Local AI.*
-</div>
