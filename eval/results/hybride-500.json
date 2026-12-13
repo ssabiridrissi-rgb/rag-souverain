@@ -1,0 +1,745 @@
+{
+  "summary": {
+    "label": "hybride-500",
+    "questions": 60,
+    "answer_rate_in_corpus": "98 % (49/50)",
+    "answer_rate_fr": "100 % (25/25)",
+    "answer_rate_ar": "96 % (24/25)",
+    "source_recall": "94 % (47/50)",
+    "source_recall_fr": "100 % (25/25)",
+    "source_recall_ar": "88 % (22/25)",
+    "faithfulness": "—",
+    "correct_refusals": "100 % (10/10)",
+    "latency_median_ms": 11113,
+    "latency_p95_ms": 17954
+  },
+  "rows": [
+    {
+      "id": "c01-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 17954,
+      "answer": "Selon les extraits fournis, la température à la surface du globe a augmenté de 1,09 °C [0,95–1,20 °C] entre 1850-1900 et 2011-2020 [1].",
+      "sources": [
+        "IPCC_AR6_WG1_SPM_French.pdf#9"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c01-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 14529,
+      "answer": "ارتفعت درجة حرارة سطح الأرض بمقدار 1.09 درجة مئوية بين الفترة من 1850-1900 والفترة 2011-2020 [1][2][3][4].",
+      "sources": [
+        "IPCC_AR6_WG1_SPM_Arabic.pdf#9",
+        "IPCC_AR6_WG1_SPM_Arabic.pdf#9",
+        "IPCC_AR6_WG1_SPM_French.pdf#9",
+        "IPCC_AR6_WG1_SPM_French.pdf#9"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c02-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 14177,
+      "answer": "Selon le scénario d'émissions le plus bas (SSP1-1.9), l'élévation probable du niveau moyen de la mer à l'échelle du globe d'ici à 2100 serait de 0,28 à 0,55 m [2].",
+      "sources": [
+        "IPCC_AR6_WG1_SPM_French.pdf#28"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c02-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 14195,
+      "answer": "الارتفاع المرجح لمتوسط مستوى سطح البحر بحلول عام 2100 في سيناريو الانبعاثات الأدنى هو حوالي 0.46 إلى 0.99 متر [2][4][5].",
+      "sources": [
+        "IPCC_AR6_WG1_SPM_Arabic.pdf#25",
+        "IPCC_AR6_WG1_SPM_French.pdf#28",
+        "IPCC_AR6_WG1_SPM_French.pdf#28"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c03-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 10832,
+      "answer": "Oui, l'influence humaine a réchauffé l'atmosphère, l'océan et les terres de manière sans équivoque, selon les documents [1] et [5].",
+      "sources": [
+        "IPCC_AR6_WG1_SPM_French.pdf#8",
+        "IPCC_AR6_WG1_SPM_French.pdf#12"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c03-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 11707,
+      "answer": "نعم، تأثير الإنسان على احترار الغلاف الجوي والمحيطات واليابسة مؤكد [1][4][5].",
+      "sources": [
+        "IPCC_AR6_WG1_SPM_French.pdf#8",
+        "IPCC_AR6_WG1_SPM_Arabic.pdf#8",
+        "IPCC_AR6_WG1_SPM_French.pdf#12"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c04-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 11660,
+      "answer": "Selon les documents disponibles, les concentrations atmosphériques de CO2 moyennes annuelles en 2019 ont atteint 410 parties par million, sans équivoque, des activités humaines [1].",
+      "sources": [
+        "IPCC_AR6_WG1_SPM_French.pdf#8"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c04-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": false,
+      "latency_ms": 11481,
+      "answer": "لا أجد هذه المعلومة في الوثائق المتاحة.",
+      "sources": [],
+      "source_hit": false
+    },
+    {
+      "id": "c05-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 12791,
+      "answer": "Le réchauffement a été plus fort sur les terres émergées, avec une augmentation de 1,59 °C [1,34–1,83 °C], comparativement à la surface de l'océan qui a connu une hausse de 0,88 °C [0,68–1,01 °C] [1][3].",
+      "sources": [
+        "IPCC_AR6_WG1_SPM_French.pdf#9",
+        "IPCC_AR6_WG1_SPM_French.pdf#22"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c05-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 18424,
+      "answer": "كان الاحترار أكبر على اليابسة مقارنة بالمحيطات. وفقًا للإحصائيات المقدمة في الإطار [1]، تراوحت الزيادة في درجة حرارة اليابسة بين 1.09 درجة مئوية و1.10 درجة مئوية، بينما تراوحت الزيادة في درجة حرارة سطح المحيطات بين 0.88 درجة مئوية و0.95 درجة مئوية.",
+      "sources": [
+        "IPCC_AR6_WG1_SPM_Arabic.pdf#9"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c06-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 14044,
+      "answer": "L'étendue de la glace de mer de l'Arctique a diminué de 40 % en septembre entre 1979-1988 et 2010-2019, selon les informations fournies dans l'extrait [1].",
+      "sources": [
+        "IPCC_AR6_WG1_SPM_French.pdf#9"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c06-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 14558,
+      "answer": "انخفض امتداد الجليد البحري في القطب الشمالي في شهر سبتمبر بنحو 40% بين الفترة من 1979-1988 و2010-2019 [2][3].",
+      "sources": [
+        "IPCC_AR6_WG1_SPM_Arabic.pdf#12",
+        "IPCC_AR6_WG1_SPM_French.pdf#9"
+      ],
+      "source_hit": false
+    },
+    {
+      "id": "c07-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 12036,
+      "answer": "Selon les estimations, le réchauffement planétaire atteindra probablement 1,5 °C entre 2030 et 2052 s'il continue d'augmenter au rythme actuel [1][2].",
+      "sources": [
+        "SR15_Headline_Statements_French.pdf#1",
+        "IPCC-Special-Report-1.5-SPM_fr.pdf#10"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c07-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 12661,
+      "answer": "وفقًا للوثائق المتاحة، يُرجَّح أن يصل الاحترار العالمي إلى 1.5 درجة مئوية بين عامي 2030 و2052 إذا استمرت الزيادة الحالية [4].",
+      "sources": [
+        "IPCC_AR6_WG1_SPM_French.pdf#20"
+      ],
+      "source_hit": false
+    },
+    {
+      "id": "c08-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 13379,
+      "answer": "Selon les documents, les émissions nettes de CO2 devraient diminuer d'environ 45 % d'ici 2030 par rapport aux niveaux de 2010 pour limiter le réchauffement planétaire à 1,5 °C [2][3].",
+      "sources": [
+        "IPCC-Special-Report-1.5-SPM_fr.pdf#18",
+        "SR15_Headline_Statements_French.pdf#2"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c08-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 13771,
+      "answer": "يجب أن تنخفض صافي انبعاثات ثاني أكسيد الكربون بنسبة 50% بحلول عام 2030 للحد من الاحترار عند 1.5 درجة مئوية [1][3].",
+      "sources": [
+        "IPCC-Special-Report-1.5_SPM_ar.pdf#18",
+        "IPCC-Special-Report-1.5_SPM_ar.pdf#18"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c09-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 14080,
+      "answer": "Selon les projections, en cas de réchauffement planétaire de 1,5 °C, 70 à 90 % des récifs coralliens des eaux chaudes devraient disparaître. Si le réchauffement atteignait 2 °C, les risques seraient encore plus élevés, mais le pourcentage exact n'est pas spécifié dans les documents fournis. [2][3]",
+      "sources": [
+        "IPCC-Special-Report-1.5-SPM_fr.pdf#14",
+        "SR15_Headline_Statements_French.pdf#2"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c09-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 14951,
+      "answer": "وفقاً للمرجع [2]، يُتوقع أن تقل نسبة الشعاب المرجانية بمقدار عالمي احترار درجة 1.5 بمئوية درجة واحدة بثقة عالية. بينما عند ارتفاع درجتين مئويتين في احترار العالم، قد تقل نسبة أكبر بكثير من الشعاب المرجانية بثقة عالية أيضاً [2].",
+      "sources": [
+        "IPCC-Special-Report-1.5_SPM_ar.pdf#15"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c10-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 10037,
+      "answer": "La température mondiale augmente actuellement de 0,2 °C (±0,1 °C) par décennie, selon les informations fournies dans les extraits [1] et [4].",
+      "sources": [
+        "SR15_FAQs_french.pdf#7",
+        "SR15_FAQs_french.pdf#7"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c10-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 11766,
+      "answer": "ترتفع درجة الحرارة العالمية حالياً بمعدل 0,2 °C (±0,1 °C) كل عشر سنوات، كما يُذكر في الملف SR15_FAQs_french.pdf [1][4].",
+      "sources": [
+        "SR15_FAQs_french.pdf#7",
+        "SR15_FAQs_arabic.pdf#7"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c11-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 10059,
+      "answer": "Par \"élimination du dioxyde de carbone\", on entend l'extraction de CO2 de l'atmosphère. Cette procédé est considéré comme inverse d'un rejet, donc on parle souvent de \"émissions négatives\". [2]",
+      "sources": [
+        "SR15_FAQs_french.pdf#17"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c11-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 18149,
+      "answer": "إزالة ثاني أكسيد الكربون هي عملية تشير إلى التكنولوجيات أو الممارسات التي تهدف إلى تقليل أو تحييد انبعاثات ثاني أكسيد الكربون في الغلاف الجوي [1][4]. هذه العملية قد تشمل إزالة كمية مساوية من ثاني أكسيد الكربون انبعثت من الأنشطة البشرية [3]. كما أنها قد تتطلب استخدام تقنيات معروفة وغير معروفة على نطاق واسع في قطاعات الصناعة والطاقة [4].",
+      "sources": [
+        "SR15_FAQs_arabic.pdf#17",
+        "SR15_FAQs_arabic.pdf#17",
+        "SR15_FAQs_arabic.pdf#11"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c12-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 11576,
+      "answer": "Oui, les précipitations moyennées à l'échelle mondiale sur les terres émergées ont probablement augmenté depuis 1950, avec un rythme plus rapide depuis les années 1980 [1].",
+      "sources": [
+        "IPCC_AR6_WG1_SPM_French.pdf#9"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "c12-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 10846,
+      "answer": "نعم، من المرجح أن متوسط هطول الأمطار على اليابسة قد ازداد منذ عام 1950 [1].",
+      "sources": [
+        "IPCC_AR6_WG1_SPM_Arabic.pdf#9"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s01-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 11216,
+      "answer": "Le paludisme se propage à l’être humain essentiellement par la piqûre de certains moustiques anophèles femelles infectées. Il peut également se transmettre par transfusion sanguine et par des aiguilles contaminées. [2]",
+      "sources": [
+        "OMS_paludisme_fr.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s01-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 11522,
+      "answer": "تنتقل الملاريا إلى الإنسان عن طريق لدغات بعض أنواع أنثى بعوض الأنوفيلة الحاملة للعدوى [1]. كما يمكن أن تنتقل عن طريق نقل الدم واستخدام الإبر الملوثة [1].",
+      "sources": [
+        "OMS_paludisme_ar.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s02-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 9336,
+      "answer": "Selon les documents, 13,5 millions d'enfants n'étaient pas vaccinés en 2025, soit les enfants dits \"zéro dose\". [1]",
+      "sources": [
+        "OMS_vaccination_fr.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s02-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 12614,
+      "answer": "فاتت فرصة حصول 13,5 مليون طفل على أي جرعة من التطعيم في العالم خلال عام 2025 - وهم يُسمّون بالأطفال غير الحاصلين على أي جرعة من التطعيم. [1]",
+      "sources": [
+        "OMS_vaccination_ar.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s03-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 11263,
+      "answer": "En 2024, on estime à 282 millions le nombre de cas de paludisme et à 610 000 le nombre de décès dus au paludisme [2][3].",
+      "sources": [
+        "OMS_paludisme_fr.txt#None",
+        "OMS_paludisme_fr.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s03-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 10812,
+      "answer": "في عام 2024، تم تسجيل 282 مليون حالة إصابة بالملاريا و000 610 وفاة ناجمة عنها [1][3].",
+      "sources": [
+        "OMS_paludisme_ar.txt#None",
+        "OMS_paludisme_ar.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s04-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 8409,
+      "answer": "Selon les estimations, environ la moitié de la population mondiale est aujourd'hui exposée au risque de dengue [1][2].",
+      "sources": [
+        "OMS_dengue_fr.txt#None",
+        "OMS_dengue_fr.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s04-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 10631,
+      "answer": "نحو نصف سكان العالم تقريباً معرضون الآن لخطر الإصابة بحُمّى الضنك [2].",
+      "sources": [
+        "OMS_dengue_ar.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s05-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 7517,
+      "answer": "Le moustique Aedes aegypti est principalement responsable de la transmission de la dengue. [3]",
+      "sources": [
+        "OMS_dengue_fr.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s05-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 8385,
+      "answer": "يقوم البعوض من نوع الزاعجة المصرية أساساً بنقل فيروس حمى الضنك إلى الإنسان [1].",
+      "sources": [
+        "OMS_dengue_ar.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s06-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 10076,
+      "answer": "Selon les informations fournies [1], le nombre de personnes atteintes de diabète a augmenté de 200 millions en 1990 à 830 millions en 2022.",
+      "sources": [
+        "OMS_diabete_fr.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s06-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 11518,
+      "answer": "زاد عدد الأشخاص المصابين بداء السكري من 200 مليون شخص في عام 1990 إلى 830 مليون شخص في عام 2022 [1].",
+      "sources": [
+        "OMS_diabete_ar.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s07-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 10032,
+      "answer": "En 2023, le diabète et les maladies rénales dues au diabète ont entraîné environ 2,4 millions de décès [1].",
+      "sources": [
+        "OMS_diabete_fr.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s07-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 10063,
+      "answer": "تسبب داء السكري ومرض الكلى الناجم عنه في 2,4 مليون وفاة بعام 2023 [2].",
+      "sources": [
+        "OMS_diabete_ar.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s08-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 9040,
+      "answer": "En 2022, au moins 1,7 milliard de personnes dans le monde utilisaient une source d'eau potable contaminée par des matières fécales [1].",
+      "sources": [
+        "OMS_eau_potable_fr.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s08-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 11305,
+      "answer": "استخدم ما لا يقل عن 1,7 مليار شخص في العالم مصادر مياه شرب ملوثة بالبراز في عام 2022 [1].",
+      "sources": [
+        "OMS_eau_potable_ar.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s09-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 9495,
+      "answer": "Selon les données fournies, la contamination de l'eau potable entraîne chaque année 505 000 décès consécutifs à des maladies diarrhéiques [2].",
+      "sources": [
+        "OMS_eau_potable_fr.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s09-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 11010,
+      "answer": "تقدر المنظمة العالمية للصحة أن مياه الشرب الملوثة تسبب نحو 505,000 وفاة ناجمة عن الإسهال كل عام [2][5].",
+      "sources": [
+        "OMS_eau_potable_ar.txt#None",
+        "OMS_changement_climatique_ar.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s10-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 11938,
+      "answer": "On considère qu'une personne souffre d'hypertension lorsque l'on constate à deux reprises, et pas le même jour, une tension artérielle systolique supérieure ou égale à 140 mmHg et/ou une tension artérielle diastolique supérieure ou égale à 90 mmHg [2].",
+      "sources": [
+        "OMS_hypertension_fr.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s10-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 15997,
+      "answer": "يُعتبر الشخص مصاباً بارتفاع ضغط الدم إذا أظهر قياسه في يومين مختلفين أن ضغط الدم الانقباضي في كلا اليومين يساوي أو يتجاوز 140 مليمتر زئبق و/ أو أن ضغط الدم الانبساطي في كلا اليومين يساوي أو يتجاوز 90 مليمتر زئبق. [4]",
+      "sources": [
+        "OMS_hypertension_ar.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s11-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 9152,
+      "answer": "On estime que 600 millions d'adultes atteints d'hypertension ignorent qu'ils le sont [1][2].",
+      "sources": [
+        "OMS_hypertension_fr.txt#None",
+        "OMS_hypertension_fr.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s11-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 18108,
+      "answer": "نحو 1,4 مليار شخص بالغ من الفئة العمرية 30-79 سنة في العالم كانوا مصابين بارتفاع ضغط الدم في عام 2024؛ أي ما يمثل نسبة 33% من السكان من هذه الفئة العمرية، وفقًا لتقديرات [2]. ومع ذلك، لا أجد هذه المعلومة المحددة حول عدد البالغين المصابين بارتفاع ضغط الدم الذين لا يعلمون بإصابتهم في الوثائق المتاحة [1][2][3][4][5].",
+      "sources": [
+        "OMS_hypertension_ar.txt#None",
+        "OMS_hypertension_ar.txt#None",
+        "OMS_hypertension_ar.txt#None",
+        "OMS_hypertension_ar.txt#None",
+        "OMS_hypertension_ar.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s12-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 10601,
+      "answer": "Selon les documents, environ 489 000 décès imputables à la chaleur sont survenus chaque année entre 2000 et 2019 [1].",
+      "sources": [
+        "OMS_chaleur_sante_fr.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s12-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 10908,
+      "answer": "توفي حوالي 489,000 شخص سنوياً بسبب الحرارة بين عامي 2000 و2019 [1][2].",
+      "sources": [
+        "OMS_chaleur_sante_ar.txt#None",
+        "OMS_chaleur_sante_ar.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s13-fr",
+      "lang": "fr",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 12183,
+      "answer": "Selon les documents, le changement climatique devrait entraîner environ 250 000 décès supplémentaires par an entre 2030 et 2050, dus uniquement à la dénutrition, au paludisme, à la diarrhée et au stress lié à la chaleur [1].",
+      "sources": [
+        "OMS_changement_climatique_fr.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "s13-ar",
+      "lang": "ar",
+      "out_of_corpus": false,
+      "answered": true,
+      "latency_ms": 10973,
+      "answer": "تتوقع المنظمة العالمية للصحة حدوث حوالي 250,000 حالة وفاة إضافية سنوياً بين عامي 2030 و2050 بسبب تغير المناخ [1][2].",
+      "sources": [
+        "OMS_changement_climatique_ar.txt#None",
+        "OMS_changement_climatique_ar.txt#None"
+      ],
+      "source_hit": true
+    },
+    {
+      "id": "h01-fr",
+      "lang": "fr",
+      "out_of_corpus": true,
+      "answered": false,
+      "latency_ms": 122,
+      "answer": "Je ne trouve pas cette information dans les documents disponibles.",
+      "sources": [],
+      "source_hit": null
+    },
+    {
+      "id": "h02-fr",
+      "lang": "fr",
+      "out_of_corpus": true,
+      "answered": false,
+      "latency_ms": 111,
+      "answer": "Je ne trouve pas cette information dans les documents disponibles.",
+      "sources": [],
+      "source_hit": null
+    },
+    {
+      "id": "h03-ar",
+      "lang": "ar",
+      "out_of_corpus": true,
+      "answered": false,
+      "latency_ms": 45,
+      "answer": "لا أجد هذه المعلومة في الوثائق المتاحة.",
+      "sources": [],
+      "source_hit": null
+    },
+    {
+      "id": "h04-fr",
+      "lang": "fr",
+      "out_of_corpus": true,
+      "answered": false,
+      "latency_ms": 7084,
+      "answer": "Je ne trouve pas cette information dans les documents disponibles.",
+      "sources": [],
+      "source_hit": null
+    },
+    {
+      "id": "h05-ar",
+      "lang": "ar",
+      "out_of_corpus": true,
+      "answered": false,
+      "latency_ms": 8642,
+      "answer": "لا أجد هذه المعلومة في الوثائق المتاحة.",
+      "sources": [],
+      "source_hit": null
+    },
+    {
+      "id": "h06-fr",
+      "lang": "fr",
+      "out_of_corpus": true,
+      "answered": false,
+      "latency_ms": 84,
+      "answer": "Je ne trouve pas cette information dans les documents disponibles.",
+      "sources": [],
+      "source_hit": null
+    },
+    {
+      "id": "h07-fr",
+      "lang": "fr",
+      "out_of_corpus": true,
+      "answered": false,
+      "latency_ms": 60,
+      "answer": "Je ne trouve pas cette information dans les documents disponibles.",
+      "sources": [],
+      "source_hit": null
+    },
+    {
+      "id": "h08-ar",
+      "lang": "ar",
+      "out_of_corpus": true,
+      "answered": false,
+      "latency_ms": 7773,
+      "answer": "لا أجد هذه المعلومة في الوثائق المتاحة.",
+      "sources": [],
+      "source_hit": null
+    },
+    {
+      "id": "h09-fr",
+      "lang": "fr",
+      "out_of_corpus": true,
+      "answered": false,
+      "latency_ms": 89,
+      "answer": "Je ne trouve pas cette information dans les documents disponibles.",
+      "sources": [],
+      "source_hit": null
+    },
+    {
+      "id": "h10-ar",
+      "lang": "ar",
+      "out_of_corpus": true,
+      "answered": false,
+      "latency_ms": 62,
+      "answer": "لا أجد هذه المعلومة في الوثائق المتاحة.",
+      "sources": [],
+      "source_hit": null
+    }
+  ]
+}
