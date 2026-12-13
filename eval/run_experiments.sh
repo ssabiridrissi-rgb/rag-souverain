@@ -20,7 +20,7 @@ ENV_FILE="$COMPOSE_DIR/.env"
 KEY="${KEY:-dev-admin-key}"
 QDRANT="${QDRANT:-http://localhost:6333}"
 # Sans argument, on remplace la liste des arguments par toutes les expériences.
-[ $# -eq 0 ] && set -- reindex seuil base dense sans-norm chunk-1000 chunk-1500
+[[ $# -eq 0 ]] && set -- reindex seuil base dense sans-norm chunk-1000 chunk-1500
 
 # log : affiche un titre horodaté ; compose : lance docker compose depuis deploy/compose.
 log() { printf '\n=== %s — %s\n' "$(date +%H:%M:%S)" "$*"; }
@@ -113,6 +113,6 @@ for exp in "$@"; do
 done
 
 # Retour à la configuration de référence (réindexation seulement si la taille des segments a changé).
-if [ "$(grep '^CHUNK_SIZE=' "$ENV_FILE" | cut -d= -f2)" != "500" ]; then baseline; reindex; else baseline; restart_api; fi
+if [[ "$(grep '^CHUNK_SIZE=' "$ENV_FILE" | cut -d= -f2)" != "500" ]]; then baseline; reindex; else baseline; restart_api; fi
 log "Terminé. Résultats : eval/results/summary.md (et eval/results/seuil.md)"
 cat "$ROOT/eval/results/summary.md"

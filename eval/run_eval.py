@@ -21,6 +21,8 @@ from __future__ import annotations  # le Python 3.9 de macOS accepte ainsi les a
 
 import argparse
 import json
+import os
+import re
 import statistics
 import time
 import urllib.error
@@ -29,6 +31,8 @@ from pathlib import Path
 
 # Dossier eval/ : les chemins par défaut (questions, résultats) en partent, d'où que le script soit lancé.
 HERE = Path(__file__).parent
+QUESTIONS = HERE / "questions.jsonl"
+LABEL = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9._-]{0,59}")
 
 # Consigne donnée au juge (le LLM local) : il ne doit répondre que OUI ou NON.
 # {excerpts} et {answer} sont remplacés par .format() dans judge().
@@ -115,25 +119,30 @@ def main() -> None:
     """Lit les questions, interroge /ask pour chacune, puis écrit le détail et la ligne de synthèse."""
     # Options de la ligne de commande (les textes d'aide sont en anglais, voir --help).
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--api", default="http://localhost:8000")
+    # Sécurité : on ne donne que des numéros de port, les services sont toujours sur cette machine
+    # (le script ne peut donc pas être détourné vers une autre adresse).
+    parser.add_argument("--api-port", type=int, default=8000)
     parser.add_argument("--key", required=True)
     # --label : nom de la configuration testée, sert de nom au fichier de résultats.
     parser.add_argument("--label", required=True, help="name of this configuration, e.g. hybride-1000")
-    parser.add_argument("--questions", default=HERE / "questions.jsonl", type=Path)
     # --judge : mesure aussi la fidélité (plus long : un appel au LLM de plus par réponse).
     parser.add_argument("--judge", action="store_true", help="also judge faithfulness with the local LLM")
-    parser.add_argument("--ollama", default="http://localhost:11434")
-    parser.add_argument(
-        "--qdrant", default="http://localhost:6333", help="to give the judge the whole passages"
-    )
+    parser.add_argument("--ollama-port", type=int, default=11434)
+    parser.add_argument("--qdrant-port", type=int, default=6333, help="to give the judge the whole passages")
     parser.add_argument("--judge-model", default="qwen2.5:7b")
     # --only : ne garder qu'une partie des questions, selon le début de leur id (c, s, h...).
     parser.add_argument("--only", help="keep the questions whose id starts with this prefix (e.g. c, s, h)")
     args = parser.parse_args()
+    ports = (args.api_port, args.ollama_port, args.qdrant_port)
+    api, ollama, qdrant = (f"http://localhost:{port}" for port in ports)
+    # Le label devient un nom de fichier : lettres, chiffres, point, tiret et souligné seulement.
+    if not LABEL.fullmatch(args.label):
+        raise SystemExit("--label : lettres, chiffres, '.', '-' ou '_' seulement (ex. reference-500)")
+    label = os.path.basename(args.label)
 
     # Format JSON Lines : une question (un objet JSON) par ligne ; les lignes vides sont ignorées.
     questions = [
-        json.loads(line) for line in args.questions.read_text(encoding="utf-8").splitlines() if line.strip()
+        json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()
     ]
     if args.only:
         questions = [q for q in questions if q["id"].startswith(args.only)]
@@ -143,9 +152,7 @@ def main() -> None:
         started = time.perf_counter()
         try:
             # collections vide = toutes celles autorisées pour la clé, comme dans l'interface.
-            r = post(
-                f"{args.api}/ask", {"question": q["question"], "collections": []}, {"X-API-Key": args.key}
-            )
+            r = post(f"{api}/ask", {"question": q["question"], "collections": []}, {"X-API-Key": args.key})
         except urllib.error.URLError as exc:
             raise SystemExit(f"API injoignable ({exc}). Lancez docker compose et vérifiez la clé.") from exc
         # Une ligne de résultat par question : ce qui a été répondu, cité, et en combien de temps.
@@ -158,7 +165,7 @@ def main() -> None:
         }  # fmt: skip
         # On ne juge que les vraies réponses avec citations : un refus n'a rien à vérifier.
         if args.judge and r["answered"] and r["citations"]:
-            row["faithful"] = judge(args.ollama, args.qdrant, args.judge_model, r["answer"], r["citations"])
+            row["faithful"] = judge(ollama, qdrant, args.judge_model, r["answer"], r["citations"])
         rows.append(row)
         # Affichage de la progression, une ligne par question.
         verdict = "répond" if r["answered"] else "refuse"
@@ -178,7 +185,7 @@ def main() -> None:
     latencies = sorted(r["latency_ms"] for r in rows)
     # Indicateurs agrégés. correct_refusals : part des questions hors corpus effectivement refusées.
     summary = {
-        "label": args.label,
+        "label": label,
         "questions": len(rows),
         "answer_rate_in_corpus": rate([r["answered"] for r in inside]),
         "answer_rate_fr": rate([r["answered"] for r in inside if r["lang"] == "fr"]),
@@ -189,13 +196,14 @@ def main() -> None:
         "faithfulness": rate(faithful),
         "correct_refusals": rate([not r["answered"] for r in outside]),
         "latency_median_ms": int(statistics.median(latencies)),
-        # p95 : 95 % des questions ont été servies en moins de ce temps (valeur au rang 95 % de la liste triée).
+        # p95 : 95 % des questions ont été servies en moins de ce temps
+        # (valeur placée à 95 % de la liste triée).
         "latency_p95_ms": latencies[max(0, int(len(latencies) * 0.95) - 1)],
     }
     # 1) Détail complet dans results/<label>.json (ensure_ascii=False garde l'arabe lisible).
     out = HERE / "results"
     out.mkdir(exist_ok=True)
-    (out / f"{args.label}.json").write_text(
+    (out / f"{label}.json").write_text(
         json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=2)
     )
     # 2) Une ligne ajoutée au tableau Markdown commun (créé avec son en-tête la première fois).
@@ -204,7 +212,7 @@ def main() -> None:
         header = "| Configuration | Répond (corpus) | FR | AR | Bonne source | Source FR | Source AR |"
         table.write_text(header + " Fidélité | Refus corrects | Latence médiane |\n" + "|---" * 10 + "|\n")
     with table.open("a", encoding="utf-8") as f:
-        f.write(f"| {args.label} | {summary['answer_rate_in_corpus']} | {summary['answer_rate_fr']} | "
+        f.write(f"| {label} | {summary['answer_rate_in_corpus']} | {summary['answer_rate_fr']} | "
                 f"{summary['answer_rate_ar']} | {summary['source_recall']} | {summary['source_recall_fr']} | "
                 f"{summary['source_recall_ar']} | {summary['faithfulness']} | "
                 f"{summary['correct_refusals']} | {summary['latency_median_ms']} ms |\n")  # fmt: skip

@@ -5,7 +5,7 @@ plus proche dans Qdrant, exactement comme la première étape de /ask. Le script
 pour chaque seuil possible, combien de questions du corpus passeraient encore et combien de
 questions hors corpus seraient refusées tout de suite. Résultat obtenu : 0,55. Environ 1 minute.
 
-Usage : python3 eval/calibrate_threshold.py [--qdrant http://localhost:6333] [--ollama http://localhost:11434]
+Usage : python3 eval/calibrate_threshold.py [--qdrant-port 6333] [--ollama-port 11434]
 Seule la bibliothèque standard de Python est utilisée.
 
 Appelé par : eval/run_experiments.sh (expérience "seuil"), ou à la main.
@@ -22,6 +22,7 @@ from pathlib import Path
 
 # Dossier eval/ : point de départ des chemins par défaut.
 HERE = Path(__file__).parent
+QUESTIONS = HERE / "questions.jsonl"
 
 
 def post(url: str, payload: dict) -> dict:
@@ -36,12 +37,13 @@ def post(url: str, payload: dict) -> dict:
 def best_score(args: argparse.Namespace, question: str) -> tuple[float, str]:
     """Similarité du passage le plus proche de la question, et où il se trouve ("fichier#page")."""
     # 1) Vecteur de la question, avec le même modèle que celui de l'indexation.
-    embedded = post(f"{args.ollama}/api/embed", {"model": args.embed_model, "input": [question]})
+    url = f"http://localhost:{args.ollama_port}/api/embed"
+    embedded = post(url, {"model": args.embed_model, "input": [question]})
     vector = embedded["embeddings"][0]
     # 2) Le passage le plus proche (limit 1) selon le vecteur dense seul : l'API compare
     #    ce même type de score (cosinus) à SCORE_THRESHOLD avant d'appeler le LLM.
     points = post(
-        f"{args.qdrant}/collections/{args.collection}/points/query",
+        f"http://localhost:{args.qdrant_port}/collections/chunks/points/query",
         {"query": vector, "using": "dense", "limit": 1, "with_payload": ["source", "page"]},
     )["result"]["points"]
     # Collection vide : score nul, la question serait refusée.
@@ -52,17 +54,16 @@ def best_score(args: argparse.Namespace, question: str) -> tuple[float, str]:
 
 
 def main() -> None:
-    """Calcule le meilleur score de chaque question, affiche le tableau des seuils et l'écrit dans seuil.md."""
+    """Calcule le meilleur score de chaque question, affiche le tableau des seuils, l'écrit dans seuil.md."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--qdrant", default="http://localhost:6333")
-    parser.add_argument("--ollama", default="http://localhost:11434")
-    parser.add_argument("--collection", default="chunks")
+    # Sécurité : seulement des numéros de port, les services sont toujours sur cette machine.
+    parser.add_argument("--qdrant-port", type=int, default=6333)
+    parser.add_argument("--ollama-port", type=int, default=11434)
     parser.add_argument("--embed-model", default="bge-m3")
-    parser.add_argument("--questions", default=HERE / "questions.jsonl", type=Path)
     args = parser.parse_args()
 
     # Une question JSON par ligne (format JSON Lines).
-    questions = [json.loads(line) for line in args.questions.read_text(encoding="utf-8").splitlines() if line]
+    questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line]
     scored = []
     for q in questions:
         score, where = best_score(args, q["question"])
