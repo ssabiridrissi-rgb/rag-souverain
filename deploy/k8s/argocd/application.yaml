@@ -1,5 +1,5 @@
 # Argo CD surveille deploy/k8s sur main et applique chaque changement au cluster (GitOps).
-# Remplacer OWNER par le compte GitHub du dépôt (voir README).
+# Dépôt surveillé : ssabiridrissi-rgb/rag-souverain (pour un fork : changer le compte).
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -10,7 +10,7 @@ spec:
   project: default
   # Ce qu'il faut déployer : la variante GHCR des manifests, prise sur la branche main.
   source:
-    repoURL: https://github.com/OWNER/rag-souverain.git
+    repoURL: https://github.com/ssabiridrissi-rgb/rag-souverain.git
     targetRevision: main
     path: deploy/k8s/overlays/ghcr
   # Où le déployer : le cluster où tourne Argo CD lui-même.
