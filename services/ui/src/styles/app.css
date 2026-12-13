@@ -1,0 +1,681 @@
+/* Feuille de style unique de l'interface (thème sombre).
+   Importée par : main.tsx. Les couleurs et tailles communes sont des variables CSS (--ink,
+   --glow...) définies dans :root. On utilise des propriétés "logiques" (padding-inline,
+   inset-inline-end, border-inline-start...) : elles s'inversent toutes seules en arabe (rtl). */
+
+/* Variables globales : palette, police embarquée, arrondis, hauteur de l'en-tête. */
+:root {
+  --ink: #090c10;
+  --surface: #10151c;
+  --surface-2: #161d27;
+  --line: #222c39;
+  --line-strong: #344152;
+  --text: #e7ecf2;
+  --muted: #8b97a7;
+  --glow: #ffd27a;
+  --glow-ink: #2a1f05;
+  --danger: #ff8f7a;
+  --font: "Readex Pro Variable", "Readex Pro", system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius: 14px;
+  --header-h: 64px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* Contour doré de l'élément actif, affiché surtout à la navigation au clavier (pas au clic de souris). */
+:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Texte invisible à l'écran mais lu par les lecteurs d'écran (ex. en-tête "Retirer" du tableau). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---------- Boutons ---------- */
+.primary,
+.ghost {
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.primary {
+  background: var(--text);
+  color: var(--ink);
+  border: 0;
+  padding: 0.55rem 1.3rem;
+  font-weight: 500;
+}
+.primary:hover:not(:disabled) {
+  background: var(--glow);
+}
+.primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.95rem;
+  color: var(--muted);
+}
+.ghost:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+.ghost.small {
+  padding: 0.2rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+/* ---------- En-tête ---------- */
+/* L'en-tête reste collé en haut (sticky), semi-transparent avec un flou derrière lui.
+   clamp(min, idéal, max) : la marge suit la largeur de l'écran, entre 16 et 48 px. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-inline: clamp(16px, 4vw, 48px);
+  background: color-mix(in srgb, var(--ink) 82%, transparent);
+  backdrop-filter: blur(10px);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: #a9c6d4;
+}
+.brand span {
+  color: var(--text);
+}
+.nav {
+  display: flex;
+  gap: 1.5rem;
+}
+.nav a {
+  text-decoration: none;
+  color: var(--muted);
+  padding-block: 0.3rem;
+  border-bottom: 1px solid transparent;
+}
+.nav a:hover {
+  color: var(--text);
+}
+.nav a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--text);
+}
+.header-tools {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding-inline-end: 0.4rem;
+}
+.mode-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6fd6a0;
+}
+.mode-demo .mode-dot {
+  background: var(--glow);
+}
+.key {
+  position: relative;
+}
+.key-panel {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 10px);
+  width: 300px;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: grid;
+  gap: 0.6rem;
+}
+.key-panel label {
+  font-size: 0.9rem;
+}
+.key-panel input {
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.7rem;
+}
+.key-panel p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- Page "Demander" ---------- */
+/* Deux colonnes : le texte à gauche (640 px max), le globe à droite.
+   minmax(0, ...) empêche un long contenu d'élargir la grille. */
+.ask {
+  display: grid;
+  grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
+  grid-template-areas: "column stage";
+  min-height: calc(100vh - var(--header-h));
+}
+.column {
+  grid-area: column;
+  padding: clamp(32px, 8vh, 96px) clamp(16px, 4vw, 48px) 64px;
+  position: relative;
+  z-index: 1;
+}
+/* La zone du globe reste fixe sous l'en-tête pendant qu'on fait défiler la réponse. */
+.stage {
+  grid-area: stage;
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100vh - var(--header-h));
+}
+.globe {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+.globe:active {
+  cursor: grabbing;
+}
+.globe canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.stage-hint {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 28px;
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(3rem, 7.2vw, 6.4rem);
+  font-weight: 230;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.headline:lang(ar),
+:lang(ar) .headline {
+  letter-spacing: 0;
+  font-weight: 300;
+  line-height: 1.2;
+}
+.ask-has-result .headline {
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  transition: font-size 0.35s ease;
+}
+.lede {
+  margin: 1.2rem 0 0;
+  max-width: 34ch;
+  font-size: 1.15rem;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+.search {
+  margin-top: 2.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  padding-inline-start: 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: border-color 0.2s;
+}
+.search:focus-within {
+  border-color: var(--line-strong);
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: 1.05rem;
+  padding-block: 0.55rem;
+}
+.search input::placeholder {
+  color: #5d6a7b;
+}
+
+.scope {
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.scope legend {
+  float: inline-start;
+  margin-inline-end: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.28rem 0.8rem;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.chip:hover {
+  color: var(--text);
+}
+/* Filtre coché : bordure et fond légers dans la couleur de la collection (--hue, donnée par
+   le composant). color-mix mélange cette couleur à 10 % avec du transparent. */
+.chip[aria-pressed="true"] {
+  color: var(--text);
+  border-color: var(--hue, var(--text));
+  background: color-mix(in srgb, var(--hue, #ffffff) 10%, transparent);
+}
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hue);
+  flex: none;
+}
+
+/* Listes de sujets à explorer, inspirées des groupes de sujets du site learn-anything.
+   auto-fit + minmax(220px, 1fr) : autant de colonnes que la largeur le permet. */
+.explore {
+  margin-top: clamp(40px, 8vh, 80px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2.4rem 2rem;
+}
+.explore-group h2 {
+  margin: 0 0 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--hue);
+}
+.explore-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+.explore-group button {
+  background: none;
+  border: 0;
+  padding: 0.3rem 0;
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 300;
+  font-size: 1.05rem;
+  text-align: start;
+}
+.explore-group button:hover {
+  color: var(--hue);
+}
+
+/* ---------- Réponse ---------- */
+/* 62ch = environ 62 caractères par ligne, une longueur confortable à lire. */
+.answer {
+  margin-top: 2.4rem;
+  max-width: 62ch;
+}
+.answer-asked {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.answer-text {
+  margin: 0;
+  font-size: 1.22rem;
+  font-weight: 300;
+  line-height: 1.65;
+}
+/* Les numéros [1], [2] de la réponse, affichés comme de petites pastilles dorées cliquables. */
+.cite {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.45em;
+  height: 1.45em;
+  margin-inline: 0.15em;
+  padding: 0 0.3em;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--glow) 55%, transparent);
+  background: transparent;
+  color: var(--glow);
+  font-size: 0.72em;
+  font-weight: 500;
+  vertical-align: 0.15em;
+  cursor: pointer;
+}
+.cite[aria-pressed="true"],
+.cite:hover {
+  background: var(--glow);
+  color: var(--glow-ink);
+}
+.thinking {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 300;
+  color: var(--glow);
+}
+/* Le texte "Recherche dans le corpus…" pulse doucement, sauf si l'utilisateur a demandé
+   moins d'animations dans son système. */
+@media (prefers-reduced-motion: no-preference) {
+  .thinking {
+    animation: breathe 1.6s ease-in-out infinite;
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.sources-title {
+  margin: 2.2rem 0 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.sources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.sources li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.sources li:hover {
+  border-color: color-mix(in srgb, var(--glow) 45%, var(--line));
+}
+/* Quand une citation est mise en avant, les autres sources sont atténuées. */
+.sources li.dimmed {
+  opacity: 0.45;
+}
+.source-id {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--glow);
+  color: var(--glow-ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.source-file {
+  margin: 0;
+  font-size: 0.9rem;
+  word-break: break-word;
+}
+/* Extrait cité, avec un trait de la couleur de sa collection du côté où commence le texte
+   (à gauche en français, à droite en arabe). */
+.sources blockquote {
+  margin: 0.4rem 0 0.7rem;
+  padding-inline-start: 0.8rem;
+  border-inline-start: 2px solid var(--hue);
+  color: #c4ccd7;
+  font-size: 0.95rem;
+  font-weight: 300;
+}
+.score {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.score span {
+  display: block;
+  height: 100%;
+  background: var(--hue);
+}
+.answer-footer {
+  margin-top: 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+}
+.answer-refused h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+.answer-refused p {
+  margin: 0 0 0.8rem;
+}
+.answer-error p {
+  color: var(--danger);
+}
+
+/* ---------- Page "Corpus" ---------- */
+.corpus {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vh, 72px) clamp(16px, 4vw, 48px) 96px;
+}
+.corpus-head h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 250;
+  letter-spacing: -0.03em;
+}
+:lang(ar) .corpus-head h1 {
+  letter-spacing: 0;
+}
+.upload {
+  margin: 2.4rem 0 3rem;
+  display: grid;
+  gap: 0.9rem;
+}
+.upload-target {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.upload-target select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.6rem;
+}
+.dropzone {
+  display: grid;
+  gap: 0.3rem;
+  place-items: center;
+  padding: 2.6rem 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 300;
+}
+.dropzone:hover,
+.dropzone-over {
+  border-color: var(--glow);
+  background: color-mix(in srgb, var(--glow) 5%, transparent);
+}
+.dropzone .muted {
+  font-size: 0.85rem;
+}
+.notice {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.92rem;
+}
+.collection {
+  margin-top: 2.6rem;
+}
+.collection h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+th,
+td {
+  padding: 0.7rem 1rem;
+  text-align: start;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+th {
+  font-weight: 400;
+  color: var(--muted);
+  background: var(--surface);
+}
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+/* Colonnes de nombres : alignées à la fin, chiffres de même largeur pour qu'ils s'alignent. */
+td.num,
+th.num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+tr.pending td {
+  color: var(--glow);
+}
+
+/* ---------- Petits écrans ---------- */
+/* Tablette et téléphone : une seule colonne, le globe au-dessus et plus petit (encore plus
+   petit quand une réponse est affichée), le menu et le badge sont cachés. */
+@media (max-width: 900px) {
+  .ask {
+    grid-template-columns: 1fr;
+    grid-template-areas: "stage" "column";
+  }
+  .stage {
+    position: relative;
+    top: 0;
+    height: 42vh;
+    min-height: 280px;
+  }
+  .ask-has-result .stage {
+    height: 30vh;
+    min-height: 220px;
+  }
+  .column {
+    padding-top: 8px;
+  }
+  .nav {
+    display: none;
+  }
+  .header {
+    gap: 1rem;
+  }
+  .mode {
+    display: none;
+  }
+  .stage-hint {
+    display: none;
+  }
+}
+/* Téléphone : le bouton "Demander" passe sous le champ de question, en pleine largeur. */
+@media (max-width: 480px) {
+  .search {
+    flex-wrap: wrap;
+    border-radius: var(--radius);
+    padding-inline-start: 0.4rem;
+  }
+  .search input {
+    flex-basis: 100%;
+    padding-inline: 0.8rem;
+  }
+  .search .primary {
+    width: 100%;
+  }
+}
