@@ -1,0 +1,7 @@
+# Configuration de pytest (l'outil qui lance les tests). Lancer : pytest
+[tool.pytest.ini_options]
+# Dossier où pytest cherche les tests.
+testpaths = ["tests"]
+# Cache un avertissement attendu : le Qdrant "en mémoire" des tests ne gère pas
+# les index de payload (c'est normal et sans effet sur les résultats).
+filterwarnings = ["ignore:Payload indexes have no effect in the local Qdrant"]

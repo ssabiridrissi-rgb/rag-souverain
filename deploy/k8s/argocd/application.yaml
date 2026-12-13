@@ -1,0 +1,27 @@
+# Argo CD surveille deploy/k8s sur main et applique chaque changement au cluster (GitOps).
+# Remplacer OWNER par le compte GitHub du dépôt (voir README).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: rag-souverain
+  # L'objet Application vit dans le namespace d'Argo CD, pas dans celui du projet.
+  namespace: argocd
+spec:
+  project: default
+  # Ce qu'il faut déployer : la variante GHCR des manifests, prise sur la branche main.
+  source:
+    repoURL: https://github.com/OWNER/rag-souverain.git
+    targetRevision: main
+    path: deploy/k8s/overlays/ghcr
+  # Où le déployer : le cluster où tourne Argo CD lui-même.
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: rag-souverain
+  syncPolicy:
+    # prune : supprime du cluster ce qui a disparu du dépôt ;
+    # selfHeal : annule une modification faite à la main dans le cluster.
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

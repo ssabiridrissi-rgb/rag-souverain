@@ -1,0 +1,9 @@
+# Dépendances d'exécution (versions épinglées). ragcore est installé depuis libs/ragcore.
+fastapi==0.163.1
+httpx==0.28.1
+minio==7.2.20
+pydantic==2.14.3
+pydantic-settings==2.16.3
+python-multipart==0.0.34
+qdrant-client==1.15.1
+uvicorn==0.54.0

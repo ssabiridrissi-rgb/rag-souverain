@@ -1,0 +1,4 @@
+{
+  "dev-admin-key": { "name": "admin", "collections": ["*"] },
+  "dev-public-key": { "name": "public", "collections": ["climat"] }
+}

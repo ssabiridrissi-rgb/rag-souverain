@@ -1,0 +1,43 @@
+# Base vectorielle : passages indexés avec leurs vecteurs denses et creux (BM25).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qdrant
+  labels: {app: qdrant}
+spec:
+  replicas: 1
+  # Recreate : un seul pod à la fois sur le volume de données.
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: qdrant}
+  template:
+    metadata:
+      labels: {app: qdrant}
+    spec:
+      # Nos pods n'appellent pas l'API Kubernetes : pas de jeton de compte de service monté.
+      automountServiceAccountToken: false
+      containers:
+        - name: qdrant
+          image: qdrant/qdrant:v1.13.4
+          # 6333 : API HTTP, 6334 : gRPC.
+          ports: [{containerPort: 6333}, {containerPort: 6334}]
+          readinessProbe:
+            httpGet: {path: /readyz, port: 6333}
+            periodSeconds: 5
+          volumeMounts: [{name: data, mountPath: /qdrant/storage}]
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 2Gi}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: qdrant-data}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qdrant
+spec:
+  selector: {app: qdrant}
+  ports:
+    - {name: http, port: 6333, targetPort: 6333}
+    - {name: grpc, port: 6334, targetPort: 6334}

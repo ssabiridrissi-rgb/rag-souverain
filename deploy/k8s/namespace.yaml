@@ -1,0 +1,5 @@
+# Espace de noms qui regroupe toutes les ressources du projet dans le cluster.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: rag-souverain

@@ -1,0 +1,18 @@
+# Dépendances d'exécution (versions épinglées). ragcore est installé depuis libs/ragcore.
+# "==" fixe la version exacte : tout le monde installe exactement les mêmes versions.
+# Requêtes HTTP (appels à Ollama).
+httpx==0.28.1
+# Client MinIO (lecture des fichiers).
+minio==7.2.20
+# Validation des données (schémas des chunks, réglages).
+pydantic==2.14.3
+# Lecture des réglages depuis les variables d'environnement.
+pydantic-settings==2.16.3
+# Lecture des PDF.
+pymupdf==2.1
+# Lecture des fichiers Word (.docx).
+python-docx==1.2.0
+# Client Qdrant (base vectorielle).
+qdrant-client==1.15.1
+# Client Redis (file d'attente des événements).
+redis==8.1.0
