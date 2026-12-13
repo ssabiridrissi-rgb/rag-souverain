@@ -1,0 +1,103 @@
+Dengue et dengue sévère
+Source : https://www.who.int/fr/news-room/fact-sheets/detail/dengue-and-severe-dengue
+Date : 23 avril 2024
+
+L’essentiel
+- La dengue est une infection virale causée par le virus de la dengue (DENV), qui est transmis à l’être humain par piqûre de moustiques infectés.
+- Environ la moitié de la population mondiale est aujourd’hui exposée au risque de dengue, quelque 100 à 400 millions d’infections survenant chaque année.
+- La dengue sévit dans les régions tropicales et subtropicales du monde entier, principalement dans les zones urbaines et semi-urbaines.
+- Si de nombreuses infections à DENV sont asymptomatiques ou ne s’accompagnent que de manifestations bénignes, il existe des formes plus sévères, qui peuvent entraîner la mort.
+- Pour prévenir et combattre la dengue, il est indispensable d’appliquer des mesures de lutte antivectorielle. Il n’existe pas de traitement spécifique contre la dengue/dengue sévère. La détection précoce et l’accès à des soins médicaux appropriés réduisent considérablement les taux de mortalité de la dengue sévère.
+Généralités
+La dengue est une infection virale qui se transmet des moustiques aux humains. Elle est plus courante sous les climats tropicaux et subtropicaux que sous les climats tempérés.
+La plupart des personnes qui contractent la dengue n’ont pas de symptômes. Chez les cas symptomatiques, les manifestations les plus courantes sont une forte fièvre, des maux de tête, des courbatures, des nausées et des éruptions cutanées. La plupart des malades se rétablissent en 1 à 2 semaines. Certains développent une dengue sévère et sont hospitalisés.
+Dans les cas graves, la dengue peut être mortelle.
+On peut réduire le risque de maladie en évitant les piqûres de moustiques, surtout pendant la journée.
+La dengue se traite par analgésiques, car il n’existe pas de traitement.
+Symptômes
+La plupart des malades ont des symptômes légers ou n’ont aucun symptôme et se rétablissent en 1 à 2 semaines. Dans de rares cas, la dengue peut être grave et entraîner la mort.
+Si des symptômes apparaissent, ils commencent habituellement 4 à 10 jours après l’infection et durent de 2 à 7 jours. Les symptômes sont notamment les suivants :
+- forte fièvre (40 °C/104 °F)
+- céphalées intenses
+- douleurs rétro-orbitaires
+- douleurs musculaires et articulaires
+- nausées
+- vomissements
+- adénopathies
+- éruption cutanée.
+Les personnes infectées pour la deuxième fois courent un risque accru de dengue sévère. Les symptômes de la dengue sévère surviennent souvent après la disparition de la fièvre et peuvent inclure :
+- douleurs abdominales sévères
+- vomissements persistants
+- respiration rapide
+- saignement des gencives ou du nez
+- fatigue intense
+- agitation
+- sang dans les vomissures ou les selles
+- forte sensation de soif
+- peau pâle et froide
+- sensation de faiblesse
+Les personnes présentant ces symptômes graves doivent se faire soigner immédiatement.
+Après leur guérison, les personnes qui ont eu la dengue peuvent se sentir fatiguées pendant plusieurs semaines.
+Diagnostic et traitement
+Le diagnostic en laboratoire et sur le lieu des soins est essentiel pour combattre et prendre en charge la dengue, mais les disparités mondiales en matière de capacités de laboratoire sont très problématiques. Les algorithmes de diagnostic et les stratégies et méthodes de test varient en fonction des capacités des systèmes de laboratoire nationaux. La qualité et l’efficacité des nombreux tests disponibles – tests d’amplification des acides nucléiques (TAAN), tests d’immunoadsorption enzymatique (ELISA) et tests de diagnostic rapide (TDR) – sont extrêmement variables.
+Les tests de laboratoire pour les arbovirus reposent sur des méthodes de détection directe, comme l’isolement du virus, la détection moléculaire des acides nucléiques ou la détection de l’antigène, y compris pour les tests de diagnostic rapide (TDR) au cours de la première semaine de la maladie
+Il n’existe pas de traitement spécifique de la dengue, mais il est possible de soulager la douleur grâce au paracétamol (acétaminophène). Les anti-inflammatoires non stéroïdiens, comme l’ibuprofène et l’aspirine, sont à éviter, car ils peuvent augmenter le risque d’hémorragie.
+Pour les personnes atteintes de dengue sévère, une hospitalisation est souvent nécessaire.
+Charge mondiale
+Au cours des dernières décennies, l’incidence de la dengue a progressé de manière spectaculaire partout dans le monde : le nombre de cas notifiés à l’OMS est passé de 505 430 en 2000 à 14,6 millions en 2024. L’immense majorité des cas sont asymptomatiques ou bénins et les malades se soignent eux-mêmes, d’où la sous-notification du nombre réel de cas de dengue. La maladie est aujourd’hui endémique dans plus de 100 pays. (2).
+En 2024, un nombre historique de cas de dengue a été enregistré sur une période de 12 mois, dans plus de 100 pays sur tous les continents. En raison de la transmission active et d’un pic inattendu des cas de dengue, un record historique a été atteint – plus de 14,6 millions de cas de dengue, dont plus de 12 000 mortels – ont été notifiés. La Région des Amériques a supporté une part importante de la charge mondiale, avec plus de 13 millions de cas notifiés à l’OMS.
+Plusieurs facteurs sont associés au risque croissant de propagation de l’épidémie de dengue, parmi lesquels l’évolution de la répartition des vecteurs en cause (principalement Aedes aegypti et Aedes albopictus), en particulier dans des pays qui n’avaient jamais été atteints par la dengue ; les changements climatiques, qui entraînent une élévation des températures, des précipitations abondantes et de l’humidité ; les systèmes de santé fragiles et surchargés ; les limites de la surveillance et de la notification ; et l’instabilité politique et financière dans les pays confrontés à des crises humanitaires complexes, ainsi que d’importants mouvements de population.
+Selon des estimations issues d’une modélisation, 390 millions d’infections par le virus de la dengue se produisent chaque année, dont 96 millions se manifestent cliniquement (1). Selon une étude récente sur la prévalence de la dengue, 5,6 milliards de personnes sont exposées à un risque d’infection par le virus de la dengue et d’autres arbovirus (2).
+De janvier à juillet 2025, plus de 4 millions de cas, dont plus de 3000 mortels, ont été notifiés à l’OMS par 97 pays.
+La dengue se propage à de nouvelles Régions, notamment la Région européenne et la Région de la Méditerranée orientale. En 2024, 308 cas ont été notifiés à l’OMS par trois pays européens (l’Espagne, la France et l’Italie) et 1291 cas supplémentaires, dont quatre mortels, ont été enregistrés dans les départements français d’outre-mer de Mayotte et de la Réunion.
+Transmission
+Transmission par piqûre de moustique
+Le virus se transmet à l’être humain par piqûre de moustiques femelles infectés, principalement de l’espèce Aedes aegypti. D’autres espèces du genre Aedes peuvent également être des vecteurs, mais leur contribution est généralement secondaire par rapport à celle d’Aedes aegypti.
+Lorsqu’un moustique s’est nourri du sang d’une personne infectée par le virus de la dengue, le virus se réplique dans son intestin moyen avant de se propager aux tissus secondaires, y compris les glandes salivaires. Le délai qui s’écoule entre l’ingestion du virus et la transmission à un nouvel hôte est appelé « période d’incubation extrinsèque » (PEI). La PEI dure environ 8 à 12 jours lorsque la température ambiante est comprise entre 25 °C et 28 °C. Les variations de la PEI ne dépendent pas seulement de la température ambiante, mais aussi de plusieurs facteurs, tels que l’ampleur des fluctuations quotidiennes de température, le génotype du virus et la concentration virale initiale, qui peuvent également modifier le délai nécessaire pour qu’un moustique transmette le virus. Une fois qu’il est infectieux, un moustique peut transmettre le virus jusqu’à sa mort. –
+Transmission de l’être humain au moustique
+Les moustiques peuvent être infectés par des personnes virémiques. Il peut s’agir de sujets chez lesquels la dengue est symptomatique, de sujets qui ne présentent pas encore de symptômes (présymptomatiques), voire de sujets qui ne présentent aucun signe de la maladie (asymptomatiques).
+La transmission de l’être humain au moustique peut survenir jusqu’à deux jours avant l’apparition des symptômes de la maladie et jusqu’à deux jours après la disparition de la fièvre.
+Il existe une corrélation positive entre le risque d’infection des moustiques et la présence d’une virémie élevée et d’une forte fièvre chez le patient ou la patiente ; inversement, des niveaux élevés d’anticorps anti-DENV sont associés à une diminution du risque d’infection des moustiques. La plupart des sujets sont virémiques pendant 4 à 5 jours, mais la virémie peut durer jusqu’à 12 jours.
+Transmission maternelle
+Entre êtres humains, le DENV se transmet principalement par l’intermédiaire de moustiques vecteurs. Cependant, certaines données indiquent qu’une transmission maternelle (d’une femme enceinte à son enfant) est possible. Il semble toutefois que cette transmission verticale soit peu fréquente et que le risque dépende du moment où l’infection par la dengue est contractée au cours de la grossesse. Lorsqu’une femme est infectée par le DENV pendant la grossesse, il est possible que l’enfant naisse prématuré et présente une insuffisance pondérale à la naissance ou une détresse fœtale.
+Autres modes de transmission
+De rares cas de transmission par des produits sanguins, des dons d’organes et des transfusions ont été constatés. De même, une transmission transovarienne du virus chez les moustiques a également été observée.
+Facteurs de risque
+Une infection antérieure par le virus de la dengue augmente le risque de contracter une dengue sévère.
+L’urbanisation (en particulier lorsqu’elle est rapide et anarchique) joue un rôle dans la transmission de la dengue, en fonction de plusieurs facteurs sociaux et environnementaux : densité de population, mobilité humaine, accès à des sources d’eau fiables, pratiques de stockage de l’eau, etc.
+Le risque de dengue dans une communauté dépend également des connaissances, des attitudes et des pratiques de la population vis-à-vis de la dengue, l’exposition étant étroitement liée aux comportements adoptés en matière de stockage de l’eau, d’entretien des plantes et de protection contre les piqûres de moustiques, notamment. Les activités systématiques de surveillance des vecteurs et de lutte antivectorielle et la participation ciblée des communautés contribuent grandement à améliorer la résilience.
+Les vecteurs peuvent s’adapter à de nouveaux environnements et à de nouveaux climats. L’interaction entre le virus de la dengue, l’hôte et l’environnement est dynamique. Par conséquent, les risques de dengue peuvent évoluer avec les changements climatiques dans les zones tropicales et subtropicales, ainsi qu’avec l’urbanisation et les mouvements de populations accrus.
+Prévention et lutte
+Les moustiques qui propagent la dengue sont actifs pendant la journée.
+Pour réduire le risque de contracter la dengue, protégez-vous des piqûres de moustiques à l’aide :
+- de vêtements qui couvrent autant que possible votre corps ;
+- de moustiquaires de lit, idéalement imprégnées d’insecticide, si vous dormez pendant la journée ;
+- de moustiquaires aux fenêtres ;
+- de répulsifs contre les moustiques (contenant du DEET, de l’icaridine ou de l’IR3535) ; et
+- de serpentins fumigènes et de vaporisateurs.
+Pour empêcher les moustiques de se reproduire :
+- mettre en œuvre des pratiques de gestion et de modification de l’environnement pour empêcher les moustiques d’accéder aux gîtes larvaires ;
+- éliminer correctement les déchets solides et en enlevant les habitats artificiels susceptibles de retenir l’eau ;
+- couvrir, vider et nettoyer toutes les semaines les conteneurs pour la conservation de l’eau domestique ; et
+- épandre des insecticides adaptés sur les conteneurs pour la conservation de l’eau à l’extérieur.
+Si vous contractez la dengue, il est important :
+- de vous reposer ;
+- de boire beaucoup de liquides ;
+- de prendre du paracétamol (de l’acétaminophène) pour soulager la douleur ;
+- d’éviter les anti-inflammatoires non stéroïdiens, comme l’ibuprofène et l’aspirine ;
+- d’être attentif aux symptômes graves et de contacter votre médecin dès que possible si vous en remarquez.
+À ce jour, un vaccin (QDenga) est disponible et homologué dans certains pays. Cependant, son utilisation n’est recommandée que chez les personnes de 6 à 16 ans, dans les zones de forte transmission. Plusieurs autres vaccins sont en cours d’évaluation.
+Action de l’OMS
+L’action de l’OMS face à la dengue consiste à :
+- aider les pays à confirmer les flambées par l’intermédiaire de son réseau de laboratoires collaborateurs ;
+- fournir un avis technique et des orientations aux pays pour une gestion efficace des flambées épidémiques de dengue ;
+- aider les pays à améliorer leurs systèmes de notification et à déterminer la véritable charge de la maladie ;
+- assurer des formations sur la prise en charge clinique, le diagnostic et la lutte antivectorielle au niveau national et régional, avec certains de ses centres collaborateurs ;
+- élaborer des stratégies et des politiques fondées sur des bases factuelles ;
+- aider les pays à élaborer des stratégies de lutte contre la dengue et à adopter l’Action mondiale pour lutter contre les vecteurs (2017-2030) et l’Initiative mondiale de lutte contre les arbovirus (2022-2025) ;
+- examiner les activités de mise au point de nouveaux outils, dont des produits insecticides et des techniques d’application, et faire des recommandations à cet égard ;
+- rassembler les notifications officielles des cas de dengue et de dengue sévère en provenance de plus d’une centaine d’États Membres ; et
+- publier régulièrement, à l’intention des États Membres, des orientations et des manuels pour la surveillance, la prise en charge des cas, le diagnostic, la prévention et la lutte contre la dengue.
+Références bibliographiques
+- Bhatt S, Gething PW, Brady OJ, Messina JP, Farlow AW, Moyes CL et al. The global distribution and burden of dengue. Nature. 2013; 496(7446):504–507. doi: 10.1038/nature12060.
+- Lim A, Shearer FM, Sewalk K, Pigott DM, Clarke J, Ghouse A, et al. The overlapping global distribution of dengue, chikungunya, Zika and yellow fever. Nat Commun. 2025;16(1):3418. doi: 10.1038/s41467-025-58609-5.

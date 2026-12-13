@@ -1,0 +1,16 @@
+# Dépendances pour développer et tester le worker.
+# Installation (depuis le dossier services/ingestion-worker) :
+#   pip install -r requirements-dev.txt
+# Inclut d'abord toutes les dépendances d'exécution.
+-r requirements.txt
+# Installe la librairie commune ragcore depuis le projet. -e = mode "éditable" :
+# une modification de ragcore est prise en compte sans réinstaller.
+-e ../../libs/ragcore
+# Faux Redis en mémoire, pour les tests.
+fakeredis==2.40.0
+# Le framework de tests.
+pytest==9.2.0
+# Simule des réponses HTTP (un faux Ollama) dans les tests.
+respx==0.23.1
+# Linter : vérifie le style et les erreurs courantes dans le code.
+ruff==0.17.5
