@@ -1,4 +1,4 @@
-"""Deterministic identifiers (contract 4.1 and 4.3 in CLAUDE.md)."""
+"""Deterministic identifiers (contracts 4.1 and 4.3 in docs/contrats.md)."""
 
 import hashlib
 import re

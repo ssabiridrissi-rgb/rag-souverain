@@ -12,6 +12,7 @@
 
 # logging : pour écrire des messages dans les logs.
 import logging
+
 # Protocol : permet de décrire une "interface" (les méthodes qu'un objet doit avoir).
 from typing import Protocol
 
@@ -61,7 +62,7 @@ class OllamaEmbedder:
         timeout_s: float = 120.0,
         # Client HTTP optionnel : utile dans les tests pour fournir un faux client.
         client: httpx.Client | None = None,
-    # Le constructeur ne renvoie rien.
+        # Le constructeur ne renvoie rien.
     ) -> None:
         # On garde le nom du modèle.
         self.model = model
@@ -112,7 +113,7 @@ class OllamaEmbedder:
                 f"Embedding dimension mismatch: expected {self.dim}, got {len(vectors[0])}. "
                 # ...et un conseil : vérifier les variables EMBED_MODEL et EMBED_DIM.
                 "Check EMBED_MODEL / EMBED_DIM."
-            # Fin de l'erreur.
+                # Fin de l'erreur.
             )
         # Tout est bon : on renvoie les vecteurs du lot.
         return vectors

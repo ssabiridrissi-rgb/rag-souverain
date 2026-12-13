@@ -13,17 +13,22 @@ DOCX and TXT have no native pagination: they produce a single block with page=No
 
 # io : permet de traiter des octets en mémoire comme un fichier (pour python-docx).
 import io
+
 # logging : pour écrire des messages d'avertissement dans les logs.
 import logging
+
 # re : expressions régulières, utilisées pour nettoyer le texte.
 import re
+
 # dataclass : crée automatiquement une petite classe de données.
 from dataclasses import dataclass
+
 # PurePosixPath : manipule un nom de fichier (ici pour lire son extension).
 from pathlib import PurePosixPath
 
 # docx (librairie python-docx) : lit les fichiers Word .docx.
 import docx
+
 # pymupdf : lit les fichiers PDF et en extrait le texte.
 import pymupdf
 
@@ -76,7 +81,8 @@ def clean_text(text: str) -> str:
     # Remplace plusieurs espaces/tabulations à la suite par un seul espace.
     text = re.sub(r"[ \t]+", " ", text)
     # Enlève les espaces juste avant et juste après chaque retour à la ligne.
-    text = re.sub(r" *\n *", "\n", text)
+    # (ligne par ligne plutôt qu'avec une regex " *\n *", plus lente sur les longs textes)
+    text = "\n".join(line.strip(" ") for line in text.split("\n"))
     # 3 retours à la ligne ou plus -> 2 (= un seul saut de paragraphe).
     text = re.sub(r"\n{3,}", "\n\n", text)
     # Enlève les espaces au début et à la fin, puis renvoie le texte propre.

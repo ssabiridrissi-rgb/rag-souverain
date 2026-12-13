@@ -11,14 +11,19 @@
 
 # logging : pour écrire des messages dans les logs.
 import logging
+
 # time : pour mesurer la durée d'indexation d'un fichier.
 import time
+
 # dataclass : crée automatiquement une petite classe de données.
 from dataclasses import dataclass
+
 # datetime / UTC : date et heure de l'indexation (en temps universel).
 from datetime import UTC, datetime
+
 # StrEnum : une liste fixe de valeurs possibles, qui se comportent comme du texte.
 from enum import StrEnum
+
 # PurePosixPath : pour extraire le nom du fichier d'une clé ("juridique/loi.pdf" -> "loi.pdf").
 from pathlib import PurePosixPath
 
@@ -28,18 +33,25 @@ from pathlib import PurePosixPath
 #   doc_id_from_key     : l'identifiant du document (empreinte SHA-256 de la clé)
 #   encode_document     : le vecteur sparse (mots-clés, style BM25) d'un texte
 from ragcore import ChunkPayload, collection_from_key, doc_id_from_key, encode_document
+
 # Découpage des pages en chunks.
 from worker.chunking import chunk_pages
+
 # Interface des générateurs d'embeddings (vecteurs denses).
 from worker.embeddings import Embedder
+
 # Les événements MinIO (ajout / suppression).
 from worker.events import Action, ObjectEvent
+
 # Extraction du texte et vérification du format.
 from worker.extract import extract, is_supported
+
 # Écriture et suppression dans Qdrant.
 from worker.indexer import QdrantIndexer
+
 # Détection de la langue.
 from worker.language import detect_language
+
 # Interface du stockage des fichiers (MinIO).
 from worker.storage import ObjectStore
 
@@ -94,7 +106,7 @@ class IngestionPipeline:
         chunk_overlap: int,
         # Taille maximum d'un fichier : 50 Mo par défaut (50 x 1024 x 1024 octets).
         max_file_bytes: int = 50 * 1024 * 1024,
-    # Le constructeur ne renvoie rien.
+        # Le constructeur ne renvoie rien.
     ) -> None:
         # On garde le stockage.
         self.store = store
@@ -198,11 +210,11 @@ class IngestionPipeline:
                 language=language,
                 # et la date d'indexation.
                 ingested_at=now,
-            # Fin du ChunkPayload.
+                # Fin du ChunkPayload.
             )
             # On en crée un pour chaque chunk.
             for c in chunks
-        # Fin de la liste des métadonnées.
+            # Fin de la liste des métadonnées.
         ]
         # Enregistre tout dans Qdrant : métadonnées + vecteurs denses + vecteurs sparse.
         self.indexer.upsert_chunks(payloads, dense, sparse)
