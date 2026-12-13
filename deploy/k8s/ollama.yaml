@@ -1,0 +1,70 @@
+# Ollama dans le cluster (sur CPU) : embeddings (bge-m3) et génération des réponses (qwen2.5:3b).
+# En développement, Ollama tourne au contraire sur la machine hôte (voir deploy/compose).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ollama
+  labels: {app: ollama}
+spec:
+  replicas: 1
+  # Recreate : un seul pod à la fois sur le volume des modèles.
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: ollama}
+  template:
+    metadata:
+      labels: {app: ollama}
+    spec:
+      containers:
+        - name: ollama
+          image: ollama/ollama:0.6.5
+          ports: [{containerPort: 11434}]
+          # /api/tags liste les modèles installés : répond dès que le serveur est prêt.
+          readinessProbe:
+            httpGet: {path: /api/tags, port: 11434}
+            periodSeconds: 10
+          # Dossier où Ollama range les modèles téléchargés.
+          volumeMounts: [{name: models, mountPath: /root/.ollama}]
+          # Le LLM est chargé en mémoire : c'est le composant le plus gourmand.
+          resources:
+            requests: {cpu: "1", memory: 4Gi}
+            limits: {memory: 8Gi}
+      volumes:
+        - name: models
+          persistentVolumeClaim: {claimName: ollama-models}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ollama
+spec:
+  selector: {app: ollama}
+  ports: [{port: 11434, targetPort: 11434}]
+---
+# Télécharge une fois les modèles dans le volume ollama-models (conservé entre les redémarrages).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ollama-pull-models
+spec:
+  # Marge large : le téléchargement (environ 3 Go) peut échouer et être repris.
+  backoffLimit: 20
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: pull
+          # Petite image qui ne contient que curl.
+          image: curlimages/curl:8.11.1
+          command: ["/bin/sh", "-c"]
+          # Attend qu'Ollama réponde, puis demande le téléchargement de chaque modèle
+          # (noms lus dans la ConfigMap : EMBED_MODEL et LLM_MODEL).
+          args:
+            - |
+              set -e
+              until curl -sf http://ollama:11434/api/tags >/dev/null; do sleep 5; done
+              for model in "$EMBED_MODEL" "$LLM_MODEL"; do
+                echo "pulling $model"
+                curl -sf http://ollama:11434/api/pull -d "{\"model\": \"$model\", \"stream\": false}"
+              done
+          envFrom: [{configMapRef: {name: rag-config}}]

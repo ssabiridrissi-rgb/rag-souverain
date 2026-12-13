@@ -1,0 +1,84 @@
+# Stockage des documents (compatible S3), avec notification de chaque dépôt ou suppression vers Redis.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: minio
+  labels: {app: minio}
+spec:
+  replicas: 1
+  # Recreate : l'ancien pod s'arrête avant que le nouveau démarre (un volume ReadWriteOnce
+  # ne peut pas être monté par les deux à la fois).
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: minio}
+  template:
+    metadata:
+      labels: {app: minio}
+    spec:
+      # L'image tourne avec l'utilisateur minio (uid 10001) : fsGroup lui donne le droit d'écrire
+      # dans le volume persistant monté sur /data.
+      securityContext: {runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001}
+      containers:
+        - name: minio
+          # MinIO ne publie plus d'images : la nôtre est construite depuis les sources (deploy/compose/minio/Dockerfile)
+          image: rag-souverain/minio:local
+          args: ["server", "/data", "--console-address", ":9001"]
+          env:
+            # Identifiants administrateur, lus dans le Secret rag-secrets.
+            - name: MINIO_ROOT_USER
+              valueFrom: {secretKeyRef: {name: rag-secrets, key: MINIO_ACCESS_KEY}}
+            - name: MINIO_ROOT_PASSWORD
+              valueFrom: {secretKeyRef: {name: rag-secrets, key: MINIO_SECRET_KEY}}
+            # Chaque dépôt / suppression est poussé dans la liste Redis lue par le worker d'ingestion
+            - {name: MINIO_NOTIFY_REDIS_ENABLE_PRIMARY, value: "on"}
+            - {name: MINIO_NOTIFY_REDIS_ADDRESS_PRIMARY, value: "redis:6379"}
+            - {name: MINIO_NOTIFY_REDIS_KEY_PRIMARY, value: "minio_events"}
+            - {name: MINIO_NOTIFY_REDIS_FORMAT_PRIMARY, value: "access"}
+          # 9000 : API S3, 9001 : console web.
+          ports: [{containerPort: 9000}, {containerPort: 9001}]
+          readinessProbe:
+            httpGet: {path: /minio/health/ready, port: 9000}
+            periodSeconds: 10
+          volumeMounts: [{name: data, mountPath: /data}]
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 1Gi}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: minio-data}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: minio
+spec:
+  selector: {app: minio}
+  ports:
+    - {name: api, port: 9000, targetPort: 9000}
+    - {name: console, port: 9001, targetPort: 9001}
+---
+# Job ponctuel : crée le bucket et branche les événements put/delete vers Redis (idempotent).
+# Mêmes étapes que deploy/compose/minio-init.sh, avec le bucket "documents" écrit en dur.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: minio-init
+spec:
+  # Jusqu'à 10 nouvelles tentatives si le script échoue (MinIO encore en démarrage, par exemple).
+  backoffLimit: 10
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: mc
+          image: rag-souverain/minio:local   # même image : elle contient aussi mc
+          command: ["/bin/sh", "-c"]
+          # La boucle "until" attend que MinIO réponde avant de continuer.
+          args:
+            - |
+              set -e
+              until mc alias set local http://minio:9000 "$MINIO_ACCESS_KEY" "$MINIO_SECRET_KEY"; do sleep 3; done
+              mc mb --ignore-existing local/documents
+              mc event remove local/documents arn:minio:sqs::PRIMARY:redis --event put,delete >/dev/null 2>&1 || true
+              mc event add local/documents arn:minio:sqs::PRIMARY:redis --event put,delete
+          envFrom: [{secretRef: {name: rag-secrets}}]
