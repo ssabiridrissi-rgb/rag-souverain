@@ -29,7 +29,8 @@ compose() { (cd "$COMPOSE_DIR" && docker compose "$@"); }
 # set_env KEY VALUE : écrit (ou ajoute) KEY=VALUE dans deploy/compose/.env
 # (petit script Python passé par « heredoc » : remplace la ligne si elle existe, sinon l'ajoute)
 set_env() {
-  python3 - "$ENV_FILE" "$1" "$2" <<'PY'
+  local key="$1" value="$2"
+  python3 - "$ENV_FILE" "$key" "$value" <<'PY'
 import re, sys
 path, key, value = sys.argv[1:]
 text = open(path, encoding="utf-8").read()
@@ -88,7 +89,12 @@ baseline() {
 }
 
 # run LABEL [options] : lance une évaluation sous ce nom (les options passent à run_eval.py).
-run() { log "Évaluation : $1"; python3 "$ROOT/eval/run_eval.py" --key "$KEY" --label "$@"; }
+run() {
+  local label="$1"
+  shift
+  log "Évaluation : $label"
+  python3 "$ROOT/eval/run_eval.py" --key "$KEY" --label "$label" "$@"
+}
 
 # --- Programme principal ---
 # Sauvegarde du .env actuel, et message en cas d'erreur pour savoir où le retrouver.

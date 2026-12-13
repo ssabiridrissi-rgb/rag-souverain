@@ -32,6 +32,10 @@ from pathlib import Path
 # Dossier eval/ : les chemins par défaut (questions, résultats) en partent, d'où que le script soit lancé.
 HERE = Path(__file__).parent
 QUESTIONS = HERE / "questions.jsonl"
+# Adresses fixes des services locaux (Docker Compose) : le script ne peut appeler rien d'autre.
+API_URL = "http://localhost:8000"
+OLLAMA_URL = "http://localhost:11434"
+QDRANT_URL = "http://localhost:6333"
 LABEL = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9._-]{0,59}")
 
 # Consigne donnée au juge (le LLM local) : il ne doit répondre que OUI ou NON.
@@ -119,22 +123,16 @@ def main() -> None:
     """Lit les questions, interroge /ask pour chacune, puis écrit le détail et la ligne de synthèse."""
     # Options de la ligne de commande (les textes d'aide sont en anglais, voir --help).
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    # Sécurité : on ne donne que des numéros de port, les services sont toujours sur cette machine
-    # (le script ne peut donc pas être détourné vers une autre adresse).
-    parser.add_argument("--api-port", type=int, default=8000)
     parser.add_argument("--key", required=True)
     # --label : nom de la configuration testée, sert de nom au fichier de résultats.
     parser.add_argument("--label", required=True, help="name of this configuration, e.g. hybride-1000")
     # --judge : mesure aussi la fidélité (plus long : un appel au LLM de plus par réponse).
     parser.add_argument("--judge", action="store_true", help="also judge faithfulness with the local LLM")
-    parser.add_argument("--ollama-port", type=int, default=11434)
-    parser.add_argument("--qdrant-port", type=int, default=6333, help="to give the judge the whole passages")
     parser.add_argument("--judge-model", default="qwen2.5:7b")
     # --only : ne garder qu'une partie des questions, selon le début de leur id (c, s, h...).
     parser.add_argument("--only", help="keep the questions whose id starts with this prefix (e.g. c, s, h)")
     args = parser.parse_args()
-    ports = (args.api_port, args.ollama_port, args.qdrant_port)
-    api, ollama, qdrant = (f"http://localhost:{port}" for port in ports)
+    api, ollama, qdrant = API_URL, OLLAMA_URL, QDRANT_URL
     # Le label devient un nom de fichier : lettres, chiffres, point, tiret et souligné seulement.
     if not LABEL.fullmatch(args.label):
         raise SystemExit("--label : lettres, chiffres, '.', '-' ou '_' seulement (ex. reference-500)")
