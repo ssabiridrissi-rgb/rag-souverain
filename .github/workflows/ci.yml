@@ -36,8 +36,8 @@ jobs:
       run:
         working-directory: ${{ matrix.path }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
           cache: pip
@@ -60,8 +60,8 @@ jobs:
       run:
         working-directory: services/ui
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: "22"
           cache: npm
@@ -77,7 +77,7 @@ jobs:
     name: validate docker compose
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: docker compose config
         working-directory: deploy/compose
         run: |
@@ -102,7 +102,7 @@ jobs:
           # MinIO ne publie plus d'images : on construit la nôtre depuis les sources officielles.
           - {service: minio, context: deploy/compose/minio, file: deploy/compose/minio/Dockerfile}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       # Nom de l'image : ghcr.io/<propriétaire du dépôt en minuscules>/rag-souverain-<service>.
       - name: Image name (lowercase owner)
         id: meta
