@@ -1,0 +1,164 @@
+# RAG souverain — environnement de développement
+# Usage : cp ../../.env.example .env && docker compose up -d --build
+# Ollama n'est PAS lancé ici : il tourne nativement sur la machine hôte (GPU Metal sur Mac).
+#
+# Chemin d'un document : dépôt dans MinIO → événement poussé dans Redis → lu par
+# ingestion-worker → découpé, vectorisé (Ollama) et indexé dans Qdrant → interrogé par l'api.
+
+# Nom du projet Compose : préfixe des conteneurs, volumes et images construites.
+name: rag-souverain
+
+# Bloc réutilisable (ancre YAML &app-env) : réglages communs au worker et à l'API,
+# injectés plus bas avec « <<: *app-env ».
+x-app-env: &app-env
+  # Toutes les variables du .env sont passées au conteneur.
+  env_file: .env
+  extra_hosts:
+    - "host.docker.internal:host-gateway"   # nécessaire sous Linux, sans effet sur Mac
+  networks: [rag]
+  restart: unless-stopped
+
+services:
+  # Stockage des documents (compatible S3). Port 9000 : API S3, port 9001 : console web.
+  minio:
+    # Image construite localement depuis les sources (voir minio/Dockerfile)
+    image: rag-souverain/minio:RELEASE.2025-04-22T22-12-26Z
+    build: ./minio
+    command: server /data --console-address ":9001"
+    environment:
+      # Identifiants administrateur, repris du .env (les mêmes que ceux du worker et de l'API).
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY}
+      # Cible de notification Redis : chaque événement est poussé (RPUSH) dans la liste minio_events
+      MINIO_NOTIFY_REDIS_ENABLE_PRIMARY: "on"
+      MINIO_NOTIFY_REDIS_ADDRESS_PRIMARY: redis:6379
+      MINIO_NOTIFY_REDIS_KEY_PRIMARY: ${REDIS_EVENTS_KEY:-minio_events}
+      # Format "access" : une entrée par événement, dans l'ordre (le format "namespace"
+      # ne garderait que le dernier état de chaque objet).
+      MINIO_NOTIFY_REDIS_FORMAT_PRIMARY: access
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+    # MinIO se connecte à sa cible Redis dès le démarrage : Redis doit donc répondre avant.
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [rag]
+    restart: unless-stopped
+
+  # Job one-shot : crée le bucket et branche les événements put/delete vers Redis
+  minio-init:
+    image: rag-souverain/minio:RELEASE.2025-04-22T22-12-26Z   # même image : elle contient aussi le client mc
+    build: ./minio
+    environment:
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY}
+      MINIO_BUCKET: ${MINIO_BUCKET:-documents}
+    volumes:
+      - ./minio-init.sh:/minio-init.sh:ro
+    # On remplace le point d'entrée "minio" de l'image par le script d'initialisation.
+    entrypoint: ["/bin/sh", "/minio-init.sh"]
+    depends_on:
+      minio:
+        condition: service_healthy
+    networks: [rag]
+    # Ne pas relancer : le conteneur s'arrête normalement une fois le travail fait.
+    restart: "no"
+
+  # File d'événements entre MinIO et le worker (liste Redis minio_events).
+  redis:
+    image: redis:7.4-alpine
+    # appendonly : chaque écriture est journalisée sur disque, la file survit à un redémarrage.
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [rag]
+    restart: unless-stopped
+
+  # Base vectorielle : stocke les passages avec leurs vecteurs denses et creux (BM25).
+  # Port 6333 : API HTTP, port 6334 : gRPC.
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant-data:/qdrant/storage
+    healthcheck:
+      # l'image Qdrant n'embarque pas curl : on teste l'ouverture du port en bash
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [rag]
+    restart: unless-stopped
+
+  # Lit les événements MinIO dans Redis et indexe les documents dans Qdrant.
+  ingestion-worker:
+    <<: *app-env
+    # Contexte = racine du dépôt, pour que le Dockerfile puisse copier libs/ragcore.
+    build:
+      context: ../..
+      dockerfile: services/ingestion-worker/Dockerfile
+    # Le bucket et la règle d'événements doivent exister avant d'écouter Redis.
+    depends_on:
+      minio-init:
+        condition: service_completed_successfully
+      qdrant:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  # API HTTP (FastAPI) : questions, réponses et gestion des documents.
+  api:
+    <<: *app-env
+    build:
+      context: ../..
+      dockerfile: services/api/Dockerfile
+    ports:
+      - "8000:8000"
+    # Fichier des clés API (config/api_keys.json), monté en lecture seule.
+    volumes:
+      - ./config:/config:ro
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+
+  # Interface web, servie par nginx sur le port 8080 du conteneur (3000 sur la machine).
+  ui:
+    build:
+      context: ../..
+      dockerfile: services/ui/Dockerfile
+    ports:
+      - "3000:8080"
+    depends_on:
+      - api
+    networks: [rag]
+    restart: unless-stopped
+
+# Volumes nommés : les données restent après « docker compose down »
+# (seul « docker compose down -v » les supprime).
+volumes:
+  minio-data:
+  redis-data:
+  qdrant-data:
+
+# Réseau privé : les services se joignent par leur nom (minio, redis, qdrant, api).
+networks:
+  rag:
