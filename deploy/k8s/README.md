@@ -60,10 +60,9 @@ http://souverain.local.
 
 La CI publie les 4 images sur GHCR à chaque fusion dans `main`. Pour un cluster qui les télécharge :
 
-1. remplacer `owner` par le compte GitHub du dépôt (en minuscules) dans `overlays/ghcr/kustomization.yaml`
-   et `OWNER` dans `argocd/application.yaml` ;
-2. rendre les paquets GHCR publics (GitHub → Packages → Package settings), ou ajouter un `imagePullSecret` ;
-3. installer Argo CD et créer l'application :
+1. les images publiques `ghcr.io/ssabiridrissi-rgb/rag-souverain-*` sont déjà référencées dans
+   `overlays/ghcr/kustomization.yaml`, et le dépôt dans `argocd/application.yaml` (pour un fork : changer le compte) ;
+2. installer Argo CD et créer l'application :
 
 ```bash
 kubectl create namespace argocd

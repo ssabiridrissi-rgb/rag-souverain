@@ -1,5 +1,5 @@
 # Vrai cluster / Argo CD : les mêmes manifests, avec les images que la CI publie sur GHCR.
-# Remplacer "owner" par le compte GitHub propriétaire du dépôt, en minuscules (4 lignes plus bas).
+# Images publiques du dépôt ssabiridrissi-rgb/rag-souverain (pour un fork : changer le compte, en minuscules).
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 # Reprend tout deploy/k8s (kustomization.yaml du dossier parent).
@@ -8,14 +8,14 @@ resources:
 # Remplace chaque image locale (name) par son équivalent publié (newName:newTag).
 images:
   - name: rag-souverain/ingestion-worker
-    newName: ghcr.io/owner/rag-souverain-ingestion-worker
+    newName: ghcr.io/ssabiridrissi-rgb/rag-souverain-ingestion-worker
     newTag: latest
   - name: rag-souverain/api
-    newName: ghcr.io/owner/rag-souverain-api
+    newName: ghcr.io/ssabiridrissi-rgb/rag-souverain-api
     newTag: latest
   - name: rag-souverain/ui
-    newName: ghcr.io/owner/rag-souverain-ui
+    newName: ghcr.io/ssabiridrissi-rgb/rag-souverain-ui
     newTag: latest
   - name: rag-souverain/minio
-    newName: ghcr.io/owner/rag-souverain-minio
+    newName: ghcr.io/ssabiridrissi-rgb/rag-souverain-minio
     newTag: latest
