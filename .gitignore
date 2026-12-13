@@ -1,3 +1,5 @@
+# Fichiers que Git ne doit jamais suivre : caches, dépendances installées, secrets, données locales.
+
 # Python
 __pycache__/
 *.py[cod]
@@ -23,10 +25,6 @@ deploy/compose/config/api_keys.json
 data/
 *.sqlite
 eval/results/*.raw.json
-
-# Configuration locale d'outils
-CLAUDE.md
-.claude/
 
 # Éditeurs / OS
 .vscode/*
