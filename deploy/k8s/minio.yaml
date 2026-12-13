@@ -18,6 +18,8 @@ spec:
       # L'image tourne avec l'utilisateur minio (uid 10001) : fsGroup lui donne le droit d'écrire
       # dans le volume persistant monté sur /data.
       securityContext: {runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001}
+      # Nos pods n'appellent pas l'API Kubernetes : pas de jeton de compte de service monté.
+      automountServiceAccountToken: false
       containers:
         - name: minio
           # MinIO ne publie plus d'images : la nôtre est construite depuis les sources (deploy/compose/minio/Dockerfile)
@@ -69,6 +71,8 @@ spec:
   template:
     spec:
       restartPolicy: OnFailure
+      # Nos pods n'appellent pas l'API Kubernetes : pas de jeton de compte de service monté.
+      automountServiceAccountToken: false
       containers:
         - name: mc
           image: rag-souverain/minio:local   # même image : elle contient aussi mc

@@ -17,6 +17,8 @@ spec:
     metadata:
       labels: {app: ingestion-worker}
     spec:
+      # Nos pods n'appellent pas l'API Kubernetes : pas de jeton de compte de service monté.
+      automountServiceAccountToken: false
       containers:
         - name: worker
           image: rag-souverain/ingestion-worker:local
@@ -44,6 +46,8 @@ spec:
     metadata:
       labels: {app: api}
     spec:
+      # Nos pods n'appellent pas l'API Kubernetes : pas de jeton de compte de service monté.
+      automountServiceAccountToken: false
       containers:
         - name: api
           image: rag-souverain/api:local
@@ -87,6 +91,8 @@ spec:
     metadata:
       labels: {app: ui}
     spec:
+      # Nos pods n'appellent pas l'API Kubernetes : pas de jeton de compte de service monté.
+      automountServiceAccountToken: false
       containers:
         - name: ui
           image: rag-souverain/ui:local

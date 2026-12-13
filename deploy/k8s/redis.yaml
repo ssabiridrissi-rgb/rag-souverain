@@ -14,6 +14,8 @@ spec:
     metadata:
       labels: {app: redis}
     spec:
+      # Nos pods n'appellent pas l'API Kubernetes : pas de jeton de compte de service monté.
+      automountServiceAccountToken: false
       containers:
         - name: redis
           image: redis:7.4-alpine
