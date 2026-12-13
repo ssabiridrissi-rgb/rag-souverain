@@ -167,6 +167,8 @@ rag-souverain/
 └── docs/                      contrats, décision d'architecture, schémas, livrables
 ```
 
+Le rôle de chaque dossier, fichier et fonction est détaillé dans [`docs/guide-du-code.md`](docs/guide-du-code.md).
+
 ## Équipe
 
 | Membre | Pôle | Responsabilités |
