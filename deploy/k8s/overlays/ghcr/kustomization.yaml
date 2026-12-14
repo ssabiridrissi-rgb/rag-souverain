@@ -2,9 +2,9 @@
 # Images publiques du dépôt ssabiridrissi-rgb/rag-souverain (pour un fork : changer le compte, en minuscules).
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-# Reprend tout deploy/k8s (kustomization.yaml du dossier parent).
+# Reprend la base commune (deploy/k8s/base).
 resources:
-  - ../..
+  - ../../base
 # Remplace chaque image locale (name) par son équivalent publié (newName:newTag).
 images:
   - name: rag-souverain/ingestion-worker
