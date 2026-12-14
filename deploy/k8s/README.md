@@ -5,12 +5,13 @@ des volumes persistants pour les données, et Argo CD pour la livraison continue
 
 | Fichier | Contenu |
 |---------|---------|
-| `namespace.yaml` | namespace `rag-souverain` |
-| `config.yaml` | ConfigMap : réglages partagés (mêmes clés que `.env.example`) |
-| `storage.yaml` | 4 PersistentVolumeClaims : MinIO 10 Gi, Qdrant 5 Gi, Redis 1 Gi, modèles Ollama 15 Gi |
-| `redis.yaml`, `minio.yaml`, `qdrant.yaml`, `ollama.yaml` | services d'infrastructure + Jobs d'initialisation (bucket et événements MinIO, téléchargement des modèles) |
-| `apps.yaml` | nos 3 images (worker, API, interface) + Ingress `souverain.local` |
-| `kustomization.yaml` | assemble le tout, avec les images locales (tag `local`) pour Minikube |
+| `base/namespace.yaml` | namespace `rag-souverain` |
+| `base/config.yaml` | ConfigMap : réglages partagés (mêmes clés que `.env.example`) |
+| `base/storage.yaml` | 4 PersistentVolumeClaims : MinIO 10 Gi, Qdrant 5 Gi, Redis 1 Gi, modèles Ollama 15 Gi |
+| `base/redis.yaml`, `minio.yaml`, `qdrant.yaml`, `ollama.yaml` | services d'infrastructure + Jobs d'initialisation (bucket et événements MinIO, téléchargement des modèles) |
+| `base/apps.yaml` | nos 3 images (worker, API, interface) + Ingress `souverain.local` |
+| `base/kustomization.yaml` | assemble tous les manifests dans le namespace `rag-souverain` |
+| `kustomization.yaml` | variante Minikube : la base avec les images locales (tag `local`) |
 | `minikube-images.sh` | construit nos 4 images (worker, API, interface, MinIO) et les charge dans Minikube |
 | `overlays/ghcr/` | variante « vrai cluster » : mêmes manifests, images publiées sur GHCR par la CI |
 | `argocd/application.yaml` | application Argo CD qui synchronise `overlays/ghcr` depuis `main` |
@@ -66,7 +67,7 @@ La CI publie les 4 images sur GHCR à chaque fusion dans `main`. Pour un cluster
 
 ```bash
 kubectl create namespace argocd
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 kubectl apply -f deploy/k8s/argocd/application.yaml
 ```
 

@@ -1,15 +1,6 @@
-# Point d'entrée Kustomize : « kubectl apply -k deploy/k8s » applique tous ces fichiers,
-# placés dans le namespace rag-souverain. Images locales (tag "local") pour Minikube ;
-# overlays/ghcr réutilise cette liste avec les images publiées par la CI.
+# Point d'entrée Minikube : « kubectl apply -k deploy/k8s » applique la base (dossier base/)
+# avec les images locales (tag "local") construites et chargées par minikube-images.sh.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-namespace: rag-souverain
 resources:
-  - namespace.yaml
-  - config.yaml
-  - storage.yaml
-  - redis.yaml
-  - minio.yaml
-  - qdrant.yaml
-  - ollama.yaml
-  - apps.yaml
+  - base

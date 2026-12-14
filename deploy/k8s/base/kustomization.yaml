@@ -1,0 +1,17 @@
+# Base commune : tous les manifests du projet, placés dans le namespace rag-souverain.
+# Les images y portent leur nom local (tag "local") ; chaque variante choisit ses images :
+#   - deploy/k8s (dossier parent)  : Minikube, images construites par minikube-images.sh ;
+#   - deploy/k8s/overlays/ghcr     : Argo CD / vrai cluster, images publiées par la CI sur GHCR.
+# (Les variantes sont à côté de la base et non dedans : Kustomize refuse qu'une base contienne ses variantes.)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: rag-souverain
+resources:
+  - namespace.yaml
+  - config.yaml
+  - storage.yaml
+  - redis.yaml
+  - minio.yaml
+  - qdrant.yaml
+  - ollama.yaml
+  - apps.yaml

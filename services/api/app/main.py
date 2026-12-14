@@ -105,7 +105,7 @@ def authorize(svc: dict, api_key: str | None, requested: list[str]) -> Access:
 
 # GET /health : état de l'API et de ses dépendances, sans clé.
 # Exemple de réponse : {"status": "ok", "qdrant": true, "ollama": true}.
-# Utilisé par le HEALTHCHECK du Dockerfile et la sonde de Kubernetes (deploy/k8s/apps.yaml).
+# Utilisé par le HEALTHCHECK du Dockerfile et la sonde de Kubernetes (deploy/k8s/base/apps.yaml).
 @app.get("/health")
 def health(svc: Services) -> dict:
     try:
