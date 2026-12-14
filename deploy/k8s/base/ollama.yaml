@@ -28,9 +28,11 @@ spec:
           # Dossier où Ollama range les modèles téléchargés.
           volumeMounts: [{name: models, mountPath: /root/.ollama}]
           # Le LLM est chargé en mémoire : c'est le composant le plus gourmand.
+          # Limite CPU : sans elle, le calcul des embeddings prenait tous les processeurs du nœud
+          # et l'API Kubernetes ne répondait plus (« TLS handshake timeout ») pendant l'indexation.
           resources:
             requests: {cpu: "1", memory: 4Gi}
-            limits: {memory: 8Gi}
+            limits: {cpu: "3", memory: 8Gi}
       volumes:
         - name: models
           persistentVolumeClaim: {claimName: ollama-models}
